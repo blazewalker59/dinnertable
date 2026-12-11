@@ -32,7 +32,9 @@ describe('NotFoundPage', () => {
   it('offers a way back home', () => {
     render(<NotFoundPage />)
     expect(
-      screen.getByRole('link', { name: 'Back to recipes' }).getAttribute('href'),
+      screen
+        .getByRole('link', { name: 'Back to recipes' })
+        .getAttribute('href'),
     ).toBe('/')
   })
 })
@@ -40,7 +42,13 @@ describe('NotFoundPage', () => {
 describe('ErrorPage', () => {
   it('shows the error and retries by resetting and reloading data', () => {
     const reset = vi.fn()
-    render(<ErrorPage error={new Error('D1 is down')} reset={reset} info={undefined} />)
+    render(
+      <ErrorPage
+        error={new Error('D1 is down')}
+        reset={reset}
+        info={undefined}
+      />,
+    )
     expect(screen.getByText('D1 is down')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
     expect(reset).toHaveBeenCalled()

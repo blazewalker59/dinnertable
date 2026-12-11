@@ -12,7 +12,9 @@ import { withFirstImage } from '@/server/images-store'
 
 describe('withFirstImage', () => {
   it('adds the first photo of each recipe, or null when it has none', async () => {
-    rows.splice(0, rows.length,
+    rows.splice(
+      0,
+      rows.length,
       { id: 'a1', recipeId: 1 },
       { id: 'a2', recipeId: 1 },
       { id: 'c1', recipeId: 3 },

@@ -52,7 +52,9 @@ describe('RecipeImages', () => {
     deleteImage.mockResolvedValue(undefined)
     const dialog = openViewer()
     await act(async () => {
-      fireEvent.click(within(dialog).getByRole('button', { name: 'Remove photo' }))
+      fireEvent.click(
+        within(dialog).getByRole('button', { name: 'Remove photo' }),
+      )
     })
     expect(deleteImage).toHaveBeenCalledWith({ data: 'a' })
   })

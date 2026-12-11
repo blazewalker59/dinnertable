@@ -12,12 +12,7 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
   }
 
   return (
-    <button
-      onClick={copy}
-      aria-label={label}
-      title={label}
-      className="link"
-    >
+    <button onClick={copy} aria-label={label} title={label} className="link">
       {copied ? (
         <>
           <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden>

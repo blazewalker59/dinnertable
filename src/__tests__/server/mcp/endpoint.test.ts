@@ -26,7 +26,11 @@ let readToken = ''
 let addToken = ''
 const r2 = new Map<string, ArrayBuffer>()
 
-function post(body: unknown, token = readToken, headers: Record<string, string> = {}) {
+function post(
+  body: unknown,
+  token = readToken,
+  headers: Record<string, string> = {},
+) {
   return new Request(URL_, {
     method: 'POST',
     headers: {
@@ -41,12 +45,21 @@ function post(body: unknown, token = readToken, headers: Record<string, string> 
 async function call(name: string, args: object = {}, token = readToken) {
   const res = await serveMcp(
     post(
-      { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } },
+      {
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'tools/call',
+        params: { name, arguments: args },
+      },
       token,
     ),
   )
   const body = (await res.json()) as {
-    result: { isError?: boolean; structuredContent?: any; content: Array<{ text: string }> }
+    result: {
+      isError?: boolean
+      structuredContent?: any
+      content: Array<{ text: string }>
+    }
   }
   return body.result
 }
@@ -115,7 +128,9 @@ describe('/mcp requests', () => {
       const res = await serveMcp(
         post({ jsonrpc: '2.0', id: 1, method: 'tools/list' }, token),
       )
-      const body = (await res.json()) as { result: { tools: Array<{ name: string }> } }
+      const body = (await res.json()) as {
+        result: { tools: Array<{ name: string }> }
+      }
       return body.result.tools.map((t) => t.name)
     }
     expect(await names(readToken)).toEqual([
@@ -129,7 +144,12 @@ describe('/mcp requests', () => {
     // The read token can't call it at all.
     const res = await serveMcp(
       post(
-        { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'add_recipe', arguments: { title: 'X' } } },
+        {
+          jsonrpc: '2.0',
+          id: 1,
+          method: 'tools/call',
+          params: { name: 'add_recipe', arguments: { title: 'X' } },
+        },
         readToken,
       ),
     )
@@ -156,13 +176,17 @@ describe('reading recipes', () => {
       { id: 1, name: 'Mains', recipeCount: 2 },
       { id: 2, name: 'Desserts', recipeCount: 1 },
     ])
-    const mains = (await call('list_recipes', { sectionId: 1 })).structuredContent
+    const mains = (await call('list_recipes', { sectionId: 1 }))
+      .structuredContent
     expect(mains.recipes.map((r: { title: string }) => r.title)).toEqual([
       'Chicken Pie',
       'Pot Roast',
     ])
-    const favs = (await call('list_recipes', { favoritesOnly: true })).structuredContent
-    expect(favs.recipes.map((r: { title: string }) => r.title)).toEqual(['Fudge'])
+    const favs = (await call('list_recipes', { favoritesOnly: true }))
+      .structuredContent
+    expect(favs.recipes.map((r: { title: string }) => r.title)).toEqual([
+      'Fudge',
+    ])
   })
 
   it('gets a recipe with grouped ingredients and numbered steps', async () => {
@@ -181,15 +205,21 @@ describe('reading recipes', () => {
       url: 'https://dinnertable.cc/recipes/1',
     })
     const missing = await call('get_recipe', { id: 4 })
-    expect(missing).toMatchObject({ isError: true, content: [{ text: 'No recipe 4.' }] })
+    expect(missing).toMatchObject({
+      isError: true,
+      content: [{ text: 'No recipe 4.' }],
+    })
   })
 
   it('gathers ingredients for a grocery list across recipes', async () => {
-    const r = (await call('get_ingredients', { recipeIds: [2, 3, 99] })).structuredContent
+    const r = (await call('get_ingredients', { recipeIds: [2, 3, 99] }))
+      .structuredContent
     expect(r.recipes).toEqual([
       expect.objectContaining({
         title: 'Chicken Pie',
-        ingredients: [{ group: null, items: ['2 cups chicken', '1 pie crust'] }],
+        ingredients: [
+          { group: null, items: ['2 cups chicken', '1 pie crust'] },
+        ],
       }),
       expect.objectContaining({
         title: 'Fudge',
@@ -222,13 +252,19 @@ describe('adding recipes', () => {
       steps: ['Boil.', 'Beat.'],
       possibleDuplicates: [{ id: 3, title: 'Fudge' }],
     })
-    const row = sqlite.prepare('SELECT section_id, added_by_id FROM recipes WHERE id = ?').get(r.id)
+    const row = sqlite
+      .prepare('SELECT section_id, added_by_id FROM recipes WHERE id = ?')
+      .get(r.id)
     expect(row).toEqual({ section_id: 2, added_by_id: 1 })
     expect(new TextDecoder().decode([...r2.values()][0])).toBe('hello')
   })
 
   it('says which sections exist when asked for one that does not', async () => {
-    const r = await call('add_recipe', { title: 'Soup', sectionName: 'Soups' }, addToken)
+    const r = await call(
+      'add_recipe',
+      { title: 'Soup', sectionName: 'Soups' },
+      addToken,
+    )
     expect(r).toMatchObject({
       isError: true,
       content: [{ text: 'No section "Soups". Sections: Mains, Desserts.' }],
@@ -243,10 +279,17 @@ describe('adding recipes', () => {
       recipeIngredient: ['1 cup cornmeal', '1 egg'],
       recipeInstructions: [{ '@type': 'HowToStep', text: 'Bake at 400.' }],
     })}</script>`
-    const fetchMock = vi.fn(async () => new Response(html, { headers: { 'content-type': 'text/html' } }))
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(html, { headers: { 'content-type': 'text/html' } }),
+    )
     vi.stubGlobal('fetch', fetchMock)
     const r = (
-      await call('add_recipe_from_link', { url: 'https://food.example/cornbread' }, addToken)
+      await call(
+        'add_recipe_from_link',
+        { url: 'https://food.example/cornbread' },
+        addToken,
+      )
     ).structuredContent
     expect(r).toMatchObject({
       title: 'Skillet Cornbread',
@@ -254,7 +297,9 @@ describe('adding recipes', () => {
       readVia: 'structured data',
       ingredients: [{ group: null, items: ['1 cup cornmeal', '1 egg'] }],
     })
-    const notes = sqlite.prepare('SELECT notes FROM recipes WHERE id = ?').get(r.id) as { notes: string }
+    const notes = sqlite
+      .prepare('SELECT notes FROM recipes WHERE id = ?')
+      .get(r.id) as { notes: string }
     expect(notes.notes).toBe('Source: https://food.example/cornbread')
     expect(ai.extractFromText).not.toHaveBeenCalled()
   })
@@ -262,7 +307,9 @@ describe('adding recipes', () => {
   it('falls back to AI for a page without recipe data', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => new Response(`<p>${'Grandma’s fudge. '.repeat(10)}</p>`)),
+      vi.fn(
+        async () => new Response(`<p>${'Grandma’s fudge. '.repeat(10)}</p>`),
+      ),
     )
     ai.extractFromText.mockResolvedValue({
       title: 'Grandma Fudge',
@@ -274,16 +321,33 @@ describe('adding recipes', () => {
       sectionName: 'Desserts',
     })
     const r = (
-      await call('add_recipe_from_link', { url: 'https://blog.example/fudge' }, addToken)
+      await call(
+        'add_recipe_from_link',
+        { url: 'https://blog.example/fudge' },
+        addToken,
+      )
     ).structuredContent
-    expect(r).toMatchObject({ title: 'Grandma Fudge', section: 'Desserts', readVia: 'AI reading the page' })
+    expect(r).toMatchObject({
+      title: 'Grandma Fudge',
+      section: 'Desserts',
+      readVia: 'AI reading the page',
+    })
   })
 
   it('explains when a site turns the reader away', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response('no', { status: 403 })))
-    const r = await call('add_recipe_from_link', { url: 'https://strict.example/x' }, addToken)
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('no', { status: 403 })),
+    )
+    const r = await call(
+      'add_recipe_from_link',
+      { url: 'https://strict.example/x' },
+      addToken,
+    )
     expect(r.isError).toBe(true)
-    expect(r.content[0].text).toMatch(/strict\.example answered 403.*screenshot/)
+    expect(r.content[0].text).toMatch(
+      /strict\.example answered 403.*screenshot/,
+    )
   })
 
   it('adds from images with the AI reader and keeps them as photos', async () => {
@@ -299,7 +363,12 @@ describe('adding recipes', () => {
     const r = (
       await call(
         'add_recipe_from_image',
-        { images: [{ data: 'aGVsbG8=', mimeType: 'image/jpeg' }, { data: 'd29ybGQ=' }] },
+        {
+          images: [
+            { data: 'aGVsbG8=', mimeType: 'image/jpeg' },
+            { data: 'd29ybGQ=' },
+          ],
+        },
         addToken,
       )
     ).structuredContent
@@ -307,8 +376,14 @@ describe('adding recipes', () => {
       expect.objectContaining({ type: 'image/jpeg' }),
       expect.objectContaining({ type: 'image/jpeg' }),
     ])
-    expect(r).toMatchObject({ title: 'Card Cake', section: 'Desserts', photosAttached: 2 })
-    expect(sqlite.prepare('SELECT count(*) AS n FROM recipe_images').get()).toEqual({ n: 2 })
+    expect(r).toMatchObject({
+      title: 'Card Cake',
+      section: 'Desserts',
+      photosAttached: 2,
+    })
+    expect(
+      sqlite.prepare('SELECT count(*) AS n FROM recipe_images').get(),
+    ).toEqual({ n: 2 })
   })
 
   it('rejects an image given both ways', async () => {

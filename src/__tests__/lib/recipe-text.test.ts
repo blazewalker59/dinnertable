@@ -24,7 +24,11 @@ describe('parseSteps', () => {
   })
 
   it('falls back to one step per line when there are no blank lines', () => {
-    expect(parseSteps('Mix.\nBake.\r\nCool.')).toEqual(['Mix.', 'Bake.', 'Cool.'])
+    expect(parseSteps('Mix.\nBake.\r\nCool.')).toEqual([
+      'Mix.',
+      'Bake.',
+      'Cool.',
+    ])
   })
 
   it('drops existing numbering and bullets', () => {
@@ -48,7 +52,9 @@ describe('parseSteps', () => {
 
 describe('parseIngredients', () => {
   it('makes one item per line and a heading for lines ending in a colon', () => {
-    expect(parseIngredients('Cake:\n2 eggs\n- 1 cup sugar\n\nFrosting:\nbutter')).toEqual([
+    expect(
+      parseIngredients('Cake:\n2 eggs\n- 1 cup sugar\n\nFrosting:\nbutter'),
+    ).toEqual([
       { kind: 'heading', text: 'Cake' },
       { kind: 'item', text: '2 eggs' },
       { kind: 'item', text: '1 cup sugar' },

@@ -34,60 +34,60 @@ export const Route = createRootRoute({
   head: ({ loaderData }) => {
     const origin = loaderData?.origin ?? 'https://dinnertable.cc'
     return {
-    meta: [
-      { charSet: 'utf-8' },
-      {
-        name: 'viewport',
-        content: 'width=device-width, initial-scale=1, viewport-fit=cover',
-      },
-      { title: 'dinnertable' },
-      // Matches the solid header (bg-card), which the status bar sits over.
-      { name: 'theme-color', content: '#ffffff' },
-      { name: 'apple-mobile-web-app-capable', content: 'yes' },
-      {
-        name: 'apple-mobile-web-app-status-bar-style',
-        // Not black-translucent: iOS blurs anything drawn under a
-        // translucent status bar in the Home Screen app.
-        content: 'default',
-      },
-      { name: 'apple-mobile-web-app-title', content: 'dinnertable' },
-      { name: 'mobile-web-app-capable', content: 'yes' },
-      { name: 'description', content: SITE_DESCRIPTION },
-      // Link previews (the card on blaze.red, chat apps): one static,
-      // public image — never a family recipe.
-      { property: 'og:type', content: 'website' },
-      { property: 'og:site_name', content: 'dinnertable' },
-      { property: 'og:title', content: SITE_TITLE },
-      { property: 'og:description', content: SITE_DESCRIPTION },
-      { property: 'og:url', content: `${origin}/` },
-      { property: 'og:image', content: `${origin}/og.png` },
-      { property: 'og:image:width', content: '1200' },
-      { property: 'og:image:height', content: '630' },
-      { property: 'og:image:alt', content: OG_IMAGE_ALT },
-      { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: SITE_TITLE },
-      { name: 'twitter:description', content: SITE_DESCRIPTION },
-      { name: 'twitter:image', content: `${origin}/og.png` },
-      { name: 'twitter:image:alt', content: OG_IMAGE_ALT },
-    ],
-    links: [
-      // Fonts as <link>s, not a CSS @import, so they don't block the
-      // stylesheet (faster cold start of the Home Screen app).
-      { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-      {
-        rel: 'preconnect',
-        href: 'https://fonts.gstatic.com',
-        crossOrigin: 'anonymous',
-      },
-      {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap',
-      },
-      { rel: 'stylesheet', href: appCss },
-      { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
-      { rel: 'apple-touch-icon', href: '/logo192.png' },
-      { rel: 'manifest', href: '/manifest.json' },
-    ],
+      meta: [
+        { charSet: 'utf-8' },
+        {
+          name: 'viewport',
+          content: 'width=device-width, initial-scale=1, viewport-fit=cover',
+        },
+        { title: 'dinnertable' },
+        // Matches the solid header (bg-card), which the status bar sits over.
+        { name: 'theme-color', content: '#ffffff' },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        {
+          name: 'apple-mobile-web-app-status-bar-style',
+          // Not black-translucent: iOS blurs anything drawn under a
+          // translucent status bar in the Home Screen app.
+          content: 'default',
+        },
+        { name: 'apple-mobile-web-app-title', content: 'dinnertable' },
+        { name: 'mobile-web-app-capable', content: 'yes' },
+        { name: 'description', content: SITE_DESCRIPTION },
+        // Link previews (the card on blaze.red, chat apps): one static,
+        // public image — never a family recipe.
+        { property: 'og:type', content: 'website' },
+        { property: 'og:site_name', content: 'dinnertable' },
+        { property: 'og:title', content: SITE_TITLE },
+        { property: 'og:description', content: SITE_DESCRIPTION },
+        { property: 'og:url', content: `${origin}/` },
+        { property: 'og:image', content: `${origin}/og.png` },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: OG_IMAGE_ALT },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:title', content: SITE_TITLE },
+        { name: 'twitter:description', content: SITE_DESCRIPTION },
+        { name: 'twitter:image', content: `${origin}/og.png` },
+        { name: 'twitter:image:alt', content: OG_IMAGE_ALT },
+      ],
+      links: [
+        // Fonts as <link>s, not a CSS @import, so they don't block the
+        // stylesheet (faster cold start of the Home Screen app).
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        {
+          rel: 'preconnect',
+          href: 'https://fonts.gstatic.com',
+          crossOrigin: 'anonymous',
+        },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap',
+        },
+        { rel: 'stylesheet', href: appCss },
+        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'apple-touch-icon', href: '/logo192.png' },
+        { rel: 'manifest', href: '/manifest.json' },
+      ],
     }
   },
   shellComponent: RootDocument,
@@ -131,7 +131,13 @@ function RootLayout() {
                 aria-hidden
                 className="h-5 w-5 sm:hidden"
               >
-                <circle cx="10" cy="6.5" r="3.2" stroke="currentColor" strokeWidth="1.6" />
+                <circle
+                  cx="10"
+                  cy="6.5"
+                  r="3.2"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                />
                 <path
                   d="M3.5 17c1-3.2 3.5-4.5 6.5-4.5s5.5 1.3 6.5 4.5"
                   stroke="currentColor"

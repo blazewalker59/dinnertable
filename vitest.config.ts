@@ -10,7 +10,10 @@ export default defineConfig({
     tsconfigPaths: true,
     alias: {
       'cloudflare:workers': fileURLToPath(
-        new URL('./src/__tests__/_setup/cloudflare-workers.ts', import.meta.url),
+        new URL(
+          './src/__tests__/_setup/cloudflare-workers.ts',
+          import.meta.url,
+        ),
       ),
     },
   },

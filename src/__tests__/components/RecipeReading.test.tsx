@@ -13,7 +13,9 @@ afterEach(() => {
 
 describe('IngredientChecklist', () => {
   it('gives each ingredient a checkbox, but not the sub-headings', () => {
-    render(<IngredientChecklist text={'Frosting:\n1 cup butter\n2 cups sugar'} />)
+    render(
+      <IngredientChecklist text={'Frosting:\n1 cup butter\n2 cups sugar'} />,
+    )
     const boxes = screen.getAllByRole('checkbox')
     expect(boxes).toHaveLength(2)
     expect(screen.getByLabelText('1 cup butter')).toBe(boxes[0])

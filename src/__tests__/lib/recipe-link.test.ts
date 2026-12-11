@@ -69,11 +69,11 @@ describe('recipeFromJsonLd', () => {
   })
 
   it('returns null without a Recipe, or with broken JSON', () => {
-    expect(recipeFromJsonLd(page({ '@type': 'Article', name: 'News' }))).toBeNull()
     expect(
-      recipeFromJsonLd(
-        '<script type="application/ld+json">{not json</script>',
-      ),
+      recipeFromJsonLd(page({ '@type': 'Article', name: 'News' })),
+    ).toBeNull()
+    expect(
+      recipeFromJsonLd('<script type="application/ld+json">{not json</script>'),
     ).toBeNull()
     expect(recipeFromJsonLd('<p>no data</p>')).toBeNull()
   })
@@ -97,7 +97,12 @@ describe('decodeEntities', () => {
 })
 
 describe('sectionForCategories', () => {
-  const sections = ["Mama's Classics", 'Soups and Dips', 'Brunch and Breakfast', 'Desserts']
+  const sections = [
+    "Mama's Classics",
+    'Soups and Dips',
+    'Brunch and Breakfast',
+    'Desserts',
+  ]
 
   it('files by a shared word, ignoring plurals', () => {
     expect(sectionForCategories(['Dessert'], sections)).toBe('Desserts')

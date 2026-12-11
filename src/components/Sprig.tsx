@@ -1,12 +1,7 @@
 // Floral accent motif (ADR-0011): a small botanical sprig.
 export function Sprig({ className = '' }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 64 32"
-      fill="none"
-      aria-hidden
-      className={className}
-    >
+    <svg viewBox="0 0 64 32" fill="none" aria-hidden className={className}>
       <path
         d="M4 28 C 20 24, 44 20, 60 6"
         stroke="var(--color-leaf-deep)"

@@ -67,10 +67,13 @@ async function runExtraction(
   messages: Array<Record<string, unknown>>,
   names: Array<string>,
 ): Promise<ExtractedRecipe> {
-  const output: unknown = await env.AI.run(MODEL as never, {
-    messages,
-    max_tokens: 2048,
-  } as never)
+  const output: unknown = await env.AI.run(
+    MODEL as never,
+    {
+      messages,
+      max_tokens: 2048,
+    } as never,
+  )
 
   // Workers AI response shape varies by model: sometimes { response: string },
   // sometimes OpenAI-style choices, sometimes already-parsed JSON.
@@ -90,7 +93,10 @@ async function runExtraction(
     return t ? t : null
   }
   const result: ExtractedRecipe = {
-    title: (typeof raw.title === 'string' ? raw.title.trim() : '').slice(0, 200),
+    title: (typeof raw.title === 'string' ? raw.title.trim() : '').slice(
+      0,
+      200,
+    ),
     servings: str(raw.servings),
     attribution: str(raw.attribution),
     ingredients: str(raw.ingredients),

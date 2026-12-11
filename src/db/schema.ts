@@ -162,7 +162,9 @@ export const apiTokens = sqliteTable(
     /** The token's first characters, to tell tokens apart on screen. */
     prefix: text('prefix').notNull(),
     /** `read` always; `add` lets its agent add recipes. */
-    scopes: text('scopes', { mode: 'json' }).$type<Array<TokenScope>>().notNull(),
+    scopes: text('scopes', { mode: 'json' })
+      .$type<Array<TokenScope>>()
+      .notNull(),
     createdAt: integer('created_at', { mode: 'timestamp' })
       .notNull()
       .default(sql`(unixepoch())`),

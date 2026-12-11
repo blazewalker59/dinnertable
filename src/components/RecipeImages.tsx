@@ -151,8 +151,14 @@ export function RecipeImages({
             rendition(file, 640),
             rendition(file, 2200),
           ])
-          form.set('thumb', new File([thumb.blob], 'thumb.jpg', { type: 'image/jpeg' }))
-          form.set('full', new File([full.blob], 'full.jpg', { type: 'image/jpeg' }))
+          form.set(
+            'thumb',
+            new File([thumb.blob], 'thumb.jpg', { type: 'image/jpeg' }),
+          )
+          form.set(
+            'full',
+            new File([full.blob], 'full.jpg', { type: 'image/jpeg' }),
+          )
           form.set('width', String(full.width))
           form.set('height', String(full.height))
         } catch {

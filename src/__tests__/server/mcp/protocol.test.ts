@@ -62,7 +62,9 @@ describe('handleMcp', () => {
         tools,
       ),
     ).toBeNull()
-    expect(await handleMcp({ jsonrpc: '2.0', id: 3, result: {} }, tools)).toBeNull()
+    expect(
+      await handleMcp({ jsonrpc: '2.0', id: 3, result: {} }, tools),
+    ).toBeNull()
   })
 
   it('lists tools with JSON Schema inputs', async () => {
@@ -130,7 +132,9 @@ describe('handleMcp', () => {
   })
 
   it('reports protocol errors as JSON-RPC errors', async () => {
-    expect(await handleMcp(req('tools/call', { name: 'nope' }), tools)).toMatchObject({
+    expect(
+      await handleMcp(req('tools/call', { name: 'nope' }), tools),
+    ).toMatchObject({
       error: { code: -32602 },
     })
     expect(await handleMcp(req('resources/list'), tools)).toMatchObject({

@@ -9,7 +9,8 @@ export const getMe = createServerFn().handler(async () => maybeMember())
 export const updateDisplayName = createServerFn({ method: 'POST' })
   .inputValidator((name: string) => {
     const trimmed = name.trim()
-    if (!trimmed || trimmed.length > 60) throw new Error('Name must be 1-60 characters')
+    if (!trimmed || trimmed.length > 60)
+      throw new Error('Name must be 1-60 characters')
     return trimmed
   })
   .handler(async ({ data }) => {

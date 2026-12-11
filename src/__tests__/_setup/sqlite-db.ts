@@ -26,8 +26,7 @@ function d1Shim(sqlite: DatabaseSync) {
     },
     first: async (col?: string) => {
       const row = sqlite.prepare(query).get(...params) as
-        | Record<string, unknown>
-        | undefined
+        Record<string, unknown> | undefined
       return col ? (row?.[col] ?? null) : (row ?? null)
     },
     run: async () => {

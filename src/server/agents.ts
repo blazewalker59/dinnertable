@@ -29,7 +29,9 @@ export const listApiTokens = createServerFn().handler(async () => {
 
 export const createApiToken = createServerFn({ method: 'POST' })
   .inputValidator((data: { name: string; canAdd: boolean }) => {
-    const name = String(data.name ?? '').trim().slice(0, 60)
+    const name = String(data.name ?? '')
+      .trim()
+      .slice(0, 60)
     if (!name) throw new Error('Give the token a name')
     return { name, canAdd: Boolean(data.canAdd) }
   })
