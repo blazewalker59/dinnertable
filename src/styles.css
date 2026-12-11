@@ -7,6 +7,8 @@
 @theme {
   --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces", Georgia, serif;
+  /* Recipe-card handwriting, public homepage only. */
+  --font-hand: "Caveat", "Bradley Hand", cursive;
 
   --color-cream: #fdfbf6;
   --color-card: #ffffff;
@@ -23,6 +25,10 @@
   --color-line: #eae4d8;
   /* Form field and icon outlines: 3.2:1 on cream (WCAG 1.4.11). */
   --color-line-strong: #958c7a;
+  /* Public homepage only: tablecloth linen and the table's warm wood. */
+  --color-linen: #f5eee1;
+  --color-wood: #b08158;
+  --color-wood-deep: #7a5536;
 }
 
 body {
@@ -106,4 +112,65 @@ body {
 }
 .route-progress {
   animation: route-progress 1s ease-in-out infinite;
+}
+
+/* ---- Public homepage (src/components/Landing.tsx) ---- */
+
+/* A faint woven texture, like a linen tablecloth. */
+.linen {
+  background-color: var(--color-linen);
+  background-image:
+    repeating-linear-gradient(0deg, rgb(122 85 54 / 0.035) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgb(122 85 54 / 0.03) 0 1px, transparent 1px 5px);
+}
+
+/* A ruled index card: a rose header rule, then faint sage lines that the
+   handwriting sits on (line height = --rule). */
+.index-card {
+  --rule: 1.75rem;
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(to bottom, transparent calc(var(--head) - 2px), rgb(194 98 111 / 0.55) calc(var(--head) - 2px) var(--head), transparent var(--head)),
+    repeating-linear-gradient(to bottom, transparent 0 calc(var(--rule) - 1px), rgb(79 107 79 / 0.16) calc(var(--rule) - 1px) var(--rule));
+  background-position: 0 0, 0 var(--head);
+  background-repeat: no-repeat, repeat;
+  /* pt-4 + title row (2.5rem) + attribution row (one rule). */
+  --head: 5.25rem;
+  line-height: var(--rule);
+}
+
+/* Wisps of steam rising from the pot. */
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scaleY(0.9);
+  }
+  35% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) scaleY(1.1);
+  }
+}
+.steam {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: steam-rise 3.6s ease-in-out infinite;
+}
+.steam:nth-child(2) {
+  animation-delay: 1.2s;
+}
+.steam:nth-child(3) {
+  animation-delay: 2.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam {
+    animation: none;
+    opacity: 0.55;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

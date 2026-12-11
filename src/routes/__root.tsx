@@ -9,19 +9,31 @@ import {
 import { RouteProgress } from '../components/PageStates'
 import { SearchBox } from '../components/SearchBox'
 import { Sprig } from '../components/Sprig'
+import { siteOrigin } from '../lib/origin'
 import { getMe } from '../server/members'
 
 import appCss from '../styles.css?url'
 
+const PUBLIC_PATHS = new Set(['/', '/login'])
+
+export const SITE_TITLE = 'dinnertable — the family recipe shelf'
+export const SITE_DESCRIPTION =
+  'Save the family recipes, share them with everyone at the table, and cook from them in stove mode: big type, tick-off ingredients, screen stays on.'
+const OG_IMAGE_ALT =
+  'dinnertable: a handwritten-style sample recipe card beside a steaming pot on a linen tablecloth.'
+
 export const Route = createRootRoute({
   beforeLoad: async ({ location }) => {
     const me = await getMe()
-    if (!me && location.pathname !== '/login')
+    // Signed out, only the public homepage (/) and /login are reachable.
+    if (!me && !PUBLIC_PATHS.has(location.pathname))
       throw redirect({ to: '/login' })
     return { me }
   },
-  loader: ({ context }) => ({ me: context.me }),
-  head: () => ({
+  loader: ({ context }) => ({ me: context.me, origin: siteOrigin() }),
+  head: ({ loaderData }) => {
+    const origin = loaderData?.origin ?? 'https://dinnertable.cc'
+    return {
     meta: [
       { charSet: 'utf-8' },
       {
@@ -40,6 +52,23 @@ export const Route = createRootRoute({
       },
       { name: 'apple-mobile-web-app-title', content: 'dinnertable' },
       { name: 'mobile-web-app-capable', content: 'yes' },
+      { name: 'description', content: SITE_DESCRIPTION },
+      // Link previews (the card on blaze.red, chat apps): one static,
+      // public image — never a family recipe.
+      { property: 'og:type', content: 'website' },
+      { property: 'og:site_name', content: 'dinnertable' },
+      { property: 'og:title', content: SITE_TITLE },
+      { property: 'og:description', content: SITE_DESCRIPTION },
+      { property: 'og:url', content: `${origin}/` },
+      { property: 'og:image', content: `${origin}/og.png` },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { property: 'og:image:alt', content: OG_IMAGE_ALT },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: SITE_TITLE },
+      { name: 'twitter:description', content: SITE_DESCRIPTION },
+      { name: 'twitter:image', content: `${origin}/og.png` },
+      { name: 'twitter:image:alt', content: OG_IMAGE_ALT },
     ],
     links: [
       // Fonts as <link>s, not a CSS @import, so they don't block the
@@ -52,14 +81,15 @@ export const Route = createRootRoute({
       },
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap',
       },
       { rel: 'stylesheet', href: appCss },
       { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
       { rel: 'apple-touch-icon', href: '/logo192.png' },
       { rel: 'manifest', href: '/manifest.json' },
     ],
-  }),
+    }
+  },
   shellComponent: RootDocument,
   component: RootLayout,
 })
