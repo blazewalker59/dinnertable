@@ -5,8 +5,8 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
-import type { SQLInputValue } from 'node:sqlite'
 import { drizzle } from 'drizzle-orm/d1'
+import type { SQLInputValue } from 'node:sqlite'
 import * as schema from '@/db/schema'
 
 const MIGRATIONS = join(process.cwd(), 'drizzle')

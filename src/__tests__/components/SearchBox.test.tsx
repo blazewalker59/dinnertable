@@ -1,5 +1,7 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+
+import { SearchBox } from '@/components/SearchBox'
 
 // vi.mock rather than MSW: searchRecipes is a TanStack Start server function
 // (needs the Start runtime to import); navigate needs a mounted router.
@@ -9,8 +11,6 @@ const searchRecipes = vi.fn()
 vi.mock('@/server/recipes', () => ({
   searchRecipes: (...a: Array<unknown>) => searchRecipes(...a),
 }))
-
-import { SearchBox } from '@/components/SearchBox'
 
 afterEach(() => {
   cleanup()

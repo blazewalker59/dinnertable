@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   act,
   cleanup,
@@ -7,6 +7,8 @@ import {
   screen,
   within,
 } from '@testing-library/react'
+
+import { RecipeImages } from '@/components/RecipeImages'
 
 // vi.mock rather than MSW: deleteImage/uploadImage are TanStack Start server
 // functions (need the Start runtime to import); the router needs mounting.
@@ -20,8 +22,6 @@ vi.mock('@/server/images', () => ({
   uploadImage: vi.fn(),
 }))
 vi.mock('@/lib/image-client', () => ({ rendition: vi.fn() }))
-
-import { RecipeImages } from '@/components/RecipeImages'
 
 afterEach(() => {
   cleanup()

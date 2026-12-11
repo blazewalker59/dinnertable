@@ -1,5 +1,7 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
+
+import { Landing } from '@/components/Landing'
 
 // vi.mock rather than MSW: no HTTP involved; Link needs a mounted router and
 // the sign-in button would load Better Auth's client.
@@ -13,8 +15,6 @@ vi.mock('@tanstack/react-router', () => ({
 vi.mock('@/lib/auth-client', () => ({
   authClient: { signIn: { social: vi.fn() } },
 }))
-
-import { Landing } from '@/components/Landing'
 
 afterEach(cleanup)
 

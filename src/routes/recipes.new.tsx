@@ -3,9 +3,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { RecipeForm } from '../components/RecipeForm'
 import { rendition } from '../lib/image-client'
 import { extractRecipe, extractRecipeText } from '../server/ai'
-import type { ExtractedRecipe } from '../server/ai'
 import { uploadImage } from '../server/images'
 import { createRecipe, listSections } from '../server/recipes'
+import type { ExtractedRecipe } from '../server/ai'
 import type { RecipeFields } from '../server/recipes'
 
 export const Route = createFileRoute('/recipes/new')({
@@ -273,7 +273,7 @@ function NewRecipe() {
                 />
                 <button
                   onClick={() =>
-                    setPending((prev) => prev.filter((_, j) => j !== i))
+                    setPending((prev) => prev.filter((_item, j) => j !== i))
                   }
                   aria-label={`Remove screenshot ${i + 1}`}
                   className="absolute -top-2.5 -right-2.5 grid size-8 place-items-center rounded-full bg-white text-sm font-bold text-petal-deep shadow before:absolute before:-inset-1.5"

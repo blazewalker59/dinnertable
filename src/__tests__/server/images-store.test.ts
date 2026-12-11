@@ -1,4 +1,6 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+
+import { withFirstImage } from '@/server/images-store'
 
 // vi.mock rather than MSW: this is a D1 query through Drizzle, not HTTP, and
 // cloudflare:workers is aliased to a stub in vitest.config.ts.
@@ -7,8 +9,6 @@ const select = vi.fn(() => ({
   from: () => ({ where: () => ({ orderBy: async () => rows }) }),
 }))
 vi.mock('@/db', () => ({ db: () => ({ select }) }))
-
-import { withFirstImage } from '@/server/images-store'
 
 describe('withFirstImage', () => {
   it('adds the first photo of each recipe, or null when it has none', async () => {

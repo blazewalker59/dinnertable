@@ -6,6 +6,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { env } from 'cloudflare:workers'
 import { sqliteDb } from '@test/sqlite-db'
 
+import { serveMcp } from '@/server/mcp/endpoint'
+import { createToken } from '@/server/mcp/tokens'
+
 // vi.mock rather than MSW for the database (D1 via Drizzle, not HTTP) and
 // for Workers AI (an env binding, not HTTP). Page and image fetches go
 // through a stubbed global fetch.
@@ -16,9 +19,6 @@ const ai = vi.hoisted(() => ({
   extractFromText: vi.fn(),
 }))
 vi.mock('@/server/ai-extract', () => ai)
-
-import { serveMcp } from '@/server/mcp/endpoint'
-import { createToken } from '@/server/mcp/tokens'
 
 const URL_ = 'https://dinnertable.cc/mcp'
 let sqlite: ReturnType<typeof sqliteDb>['sqlite']

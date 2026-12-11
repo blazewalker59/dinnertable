@@ -51,7 +51,7 @@ export function decodeEntities(s: string): string {
 function clean(v: unknown): string {
   if (typeof v !== 'string') return ''
   return decodeEntities(v.replace(/<[^>]*>/g, ' '))
-    .replace(/[ \t ]+/g, ' ')
+    .replace(/[ \t\u00a0]+/g, ' ')
     .trim()
 }
 
@@ -163,7 +163,7 @@ export function htmlToText(html: string): string {
       .replace(/<\/(p|div|li|h[1-6]|tr|br)>|<br\s*\/?>/gi, '\n')
       .replace(/<[^>]+>/g, ' '),
   )
-    .replace(/[ \t ]+/g, ' ')
+    .replace(/[ \t\u00a0]+/g, ' ')
     .replace(/\s*\n\s*/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim()

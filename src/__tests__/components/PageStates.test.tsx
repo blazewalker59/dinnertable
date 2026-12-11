@@ -1,5 +1,7 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+
+import { ErrorPage, NotFoundPage, RouteProgress } from '@/components/PageStates'
 
 // vi.mock rather than MSW: there's no HTTP here, only router hooks, which
 // need a mounted router. Link renders as a plain anchor.
@@ -18,8 +20,6 @@ vi.mock('@tanstack/react-router', () => ({
     select: (s: { isLoading: boolean }) => unknown
   }) => select({ isLoading }),
 }))
-
-import { ErrorPage, NotFoundPage, RouteProgress } from '@/components/PageStates'
 
 afterEach(() => {
   cleanup()

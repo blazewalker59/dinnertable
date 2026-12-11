@@ -1,11 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { sqliteDb } from '@test/sqlite-db'
 
-// vi.mock rather than MSW: this is D1 through Drizzle, not HTTP. The app's
-// db() is pointed at a real in-memory SQLite with every migration applied.
-const state = vi.hoisted(() => ({ db: null as unknown }))
-vi.mock('@/db', () => ({ db: () => state.db }))
-
 import {
   REQUESTS_PER_MINUTE,
   bearerToken,
@@ -14,6 +9,11 @@ import {
   newToken,
   verifyToken,
 } from '@/server/mcp/tokens'
+
+// vi.mock rather than MSW: this is D1 through Drizzle, not HTTP. The app's
+// db() is pointed at a real in-memory SQLite with every migration applied.
+const state = vi.hoisted(() => ({ db: null as unknown }))
+vi.mock('@/db', () => ({ db: () => state.db }))
 
 describe('API tokens', () => {
   it('are long, random and URL-safe', () => {

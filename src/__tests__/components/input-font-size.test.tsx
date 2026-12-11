@@ -1,6 +1,10 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
-import { render, cleanup } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, render } from '@testing-library/react'
 import type { ReactElement } from 'react'
+
+import { SearchBox } from '@/components/SearchBox'
+import { ManageSections } from '@/components/ManageSections'
+import { RecipeForm } from '@/components/RecipeForm'
 
 // vi.mock rather than MSW: these are TanStack Start server functions and
 // router hooks, which need the Start runtime to even import. The components'
@@ -15,10 +19,6 @@ vi.mock('@/server/sections', () => ({
   deleteSection: vi.fn(),
   renameSection: vi.fn(),
 }))
-
-import { SearchBox } from '@/components/SearchBox'
-import { ManageSections } from '@/components/ManageSections'
-import { RecipeForm } from '@/components/RecipeForm'
 
 afterEach(cleanup)
 

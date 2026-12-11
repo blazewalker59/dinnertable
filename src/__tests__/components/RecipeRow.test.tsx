@@ -1,5 +1,7 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
+
+import { RecipeList, RecipeRow } from '@/components/RecipeRow'
 
 // vi.mock rather than MSW: no HTTP involved; Link needs a mounted router.
 vi.mock('@tanstack/react-router', () => ({
@@ -7,8 +9,6 @@ vi.mock('@tanstack/react-router', () => ({
     <a className={className}>{children}</a>
   ),
 }))
-
-import { RecipeList, RecipeRow } from '@/components/RecipeRow'
 
 afterEach(cleanup)
 

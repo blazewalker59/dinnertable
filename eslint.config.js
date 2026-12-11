@@ -34,6 +34,9 @@ export default [
       '@typescript-eslint/no-unnecessary-condition': 'off',
       // `.json()` casts are load-bearing under tsc; --fix strips them.
       '@typescript-eslint/no-unnecessary-type-assertion': 'off',
+      // Async by contract: server functions, auth hooks, and the D1 and R2
+      // stand-ins in tests all implement promise-returning interfaces.
+      '@typescript-eslint/require-await': 'off',
     },
   },
 

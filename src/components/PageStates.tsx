@@ -1,7 +1,7 @@
 import { Link, useRouter, useRouterState } from '@tanstack/react-router'
-import type { ErrorComponentProps } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { Sprig } from './Sprig'
+import type { ErrorComponentProps } from '@tanstack/react-router'
 
 /**
  * Thin bar under the status bar while a route's data loads. Client-only and

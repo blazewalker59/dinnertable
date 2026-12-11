@@ -1,11 +1,11 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+
+import { RecipeForm } from '@/components/RecipeForm'
 
 // vi.mock rather than MSW: createSection is a TanStack Start server function
 // that needs the Start runtime to import.
 vi.mock('@/server/sections', () => ({ createSection: vi.fn() }))
-
-import { RecipeForm } from '@/components/RecipeForm'
 
 afterEach(() => {
   cleanup()

@@ -18,7 +18,7 @@ export type ExtractedRecipe = {
 
 const MODEL = '@cf/meta/llama-4-scout-17b-16e-instruct'
 
-function systemPrompt(sectionNames: Array<string>, source: 'image' | 'text') {
+function systemPrompt(names: Array<string>, source: 'image' | 'text') {
   return `You transcribe recipes from ${
     source === 'image'
       ? 'photos of recipe cards, cookbook pages, and app/website screenshots'
@@ -31,7 +31,7 @@ Rules:
 - ingredients: one ingredient per line (\\n separated). instructions: paragraphs as written.
 - attribution: whose recipe it is if stated (a person's name), else null.
 - notes: personal notes/stories/tips that aren't instructions, else null.
-- sectionName: the best fit from this list, else null: ${JSON.stringify(sectionNames)}
+- sectionName: the best fit from this list, else null: ${JSON.stringify(names)}
 - If there is no recipe, use "" for title and null elsewhere.`
 }
 
