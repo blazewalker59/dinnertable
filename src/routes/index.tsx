@@ -1,5 +1,6 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
+import { Landing } from '../components/Landing'
 import { ManageSections } from '../components/ManageSections'
 import { RecipeList, RecipeRow } from '../components/RecipeRow'
 import { Sprig } from '../components/Sprig'
@@ -7,18 +8,30 @@ import { joinDetail } from '../lib/recipe-text'
 import { listSections, recentRecipes } from '../server/recipes'
 
 export const Route = createFileRoute('/')({
-  loader: async () => {
+  // Signed out, / is the public homepage (no family data is loaded).
+  loader: async ({ context }) => {
+    if (!context.me) return null
     const [sectionList, recent] = await Promise.all([
       listSections(),
       recentRecipes(),
     ])
     return { sectionList, recent }
   },
-  component: Home,
+  component: Index,
 })
 
-function Home() {
-  const { sectionList, recent } = Route.useLoaderData()
+function Index() {
+  const data = Route.useLoaderData()
+  return data ? <Home {...data} /> : <Landing />
+}
+
+function Home({
+  sectionList,
+  recent,
+}: {
+  sectionList: Awaited<ReturnType<typeof listSections>>
+  recent: Awaited<ReturnType<typeof recentRecipes>>
+}) {
   const [managing, setManaging] = useState(false)
   return (
     <main className="page max-w-3xl">

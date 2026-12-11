@@ -3,8 +3,11 @@
 A single-household family recipe shelf — surface, create, and share family
 recipes, including photographed handwritten recipe cards.
 
-Live at [dinnertable.cc](https://dinnertable.cc) (family members only, via
-Cloudflare Access).
+Live at [dinnertable.cc](https://dinnertable.cc). Signed out, `/` is a public
+homepage built from sample content only; everything else is family members
+only (Google sign-in + email allowlist, ADR-0014). The link-preview image is
+`public/og.png`, rendered from `scripts/og-image.html` by
+`node scripts/og-image.mjs`.
 
 ## Stack
 
