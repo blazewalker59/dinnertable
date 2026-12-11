@@ -18,7 +18,7 @@ export type ExtractedRecipe = {
 
 const MODEL = '@cf/meta/llama-4-scout-17b-16e-instruct'
 
-function systemPrompt(sectionNames: Array<string>, source: 'image' | 'text') {
+function systemPrompt(names: Array<string>, source: 'image' | 'text') {
   return `You transcribe recipes from ${
     source === 'image'
       ? 'photos of recipe cards, cookbook pages, and app/website screenshots'
@@ -31,7 +31,7 @@ Rules:
 - ingredients: one ingredient per line (\\n separated). instructions: paragraphs as written.
 - attribution: whose recipe it is if stated (a person's name), else null.
 - notes: personal notes/stories/tips that aren't instructions, else null.
-- sectionName: the best fit from this list, else null: ${JSON.stringify(sectionNames)}
+- sectionName: the best fit from this list, else null: ${JSON.stringify(names)}
 - If there is no recipe, use "" for title and null elsewhere.`
 }
 
@@ -67,10 +67,13 @@ async function runExtraction(
   messages: Array<Record<string, unknown>>,
   names: Array<string>,
 ): Promise<ExtractedRecipe> {
-  const output: unknown = await env.AI.run(MODEL as never, {
-    messages,
-    max_tokens: 2048,
-  } as never)
+  const output: unknown = await env.AI.run(
+    MODEL as never,
+    {
+      messages,
+      max_tokens: 2048,
+    } as never,
+  )
 
   // Workers AI response shape varies by model: sometimes { response: string },
   // sometimes OpenAI-style choices, sometimes already-parsed JSON.
@@ -90,7 +93,10 @@ async function runExtraction(
     return t ? t : null
   }
   const result: ExtractedRecipe = {
-    title: (typeof raw.title === 'string' ? raw.title.trim() : '').slice(0, 200),
+    title: (typeof raw.title === 'string' ? raw.title.trim() : '').slice(
+      0,
+      200,
+    ),
     servings: str(raw.servings),
     attribution: str(raw.attribution),
     ingredients: str(raw.ingredients),

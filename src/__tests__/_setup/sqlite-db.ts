@@ -1,15 +1,23 @@
 // A real database for server tests: every migration in drizzle/ applied to
-// an in-memory SQLite (Node's built-in node:sqlite, which has FTS5), behind
-// a small D1 binding shim, so Drizzle's D1 driver runs exactly as in the
-// Worker (objects from .all(), arrays from .raw()).
+// an in-memory SQLite (node:sqlite, which has FTS5, in Node and in Bun),
+// behind a small D1 binding shim, so Drizzle's D1 driver runs exactly as in
+// the Worker (objects from .all(), arrays from .raw()). bindSqliteDb() binds
+// it as env.DB, so the app's own db() reads it: no mock of our modules.
 import { readFileSync, readdirSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
-import type { SQLInputValue } from 'node:sqlite'
+import { env } from 'cloudflare:workers'
 import { drizzle } from 'drizzle-orm/d1'
+import type { SQLInputValue } from 'node:sqlite'
 import * as schema from '@/db/schema'
 
-const MIGRATIONS = join(process.cwd(), 'drizzle')
+// Relative to this file, so it works from any cwd (tear runs from the
+// test's directory). A string path: jsdom replaces the global URL.
+const MIGRATIONS = join(
+  dirname(fileURLToPath(import.meta.url)),
+  '../../../drizzle',
+)
 
 function d1Shim(sqlite: DatabaseSync) {
   const statement = (query: string, params: Array<SQLInputValue> = []) => ({
@@ -26,8 +34,7 @@ function d1Shim(sqlite: DatabaseSync) {
     },
     first: async (col?: string) => {
       const row = sqlite.prepare(query).get(...params) as
-        | Record<string, unknown>
-        | undefined
+        Record<string, unknown> | undefined
       return col ? (row?.[col] ?? null) : (row ?? null)
     },
     run: async () => {
@@ -60,6 +67,14 @@ export function sqliteDb() {
       if (stmt.trim()) sqlite.exec(stmt)
     }
   }
-  const db = drizzle(d1Shim(sqlite) as never, { schema })
-  return { sqlite, db }
+  const d1 = d1Shim(sqlite)
+  const db = drizzle(d1 as never, { schema })
+  return { sqlite, db, d1 }
+}
+
+/** A fresh database, bound as the Worker's env.DB. */
+export function bindSqliteDb() {
+  const made = sqliteDb()
+  ;(env as unknown as Record<string, unknown>).DB = made.d1
+  return made
 }

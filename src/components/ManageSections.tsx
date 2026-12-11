@@ -1,10 +1,6 @@
 import { useRouter } from '@tanstack/react-router'
 import { useState } from 'react'
-import {
-  createSection,
-  deleteSection,
-  renameSection,
-} from '../server/sections'
+import { createSection, deleteSection, renameSection } from '../server/sections'
 
 // 16px on touch so iOS doesn't zoom into the field; compact with a mouse.
 const inputCls = 'field text-base pointer-fine:text-sm'
@@ -47,10 +43,7 @@ export function ManageSections({
             aria-label={`Name of ${s.name}`}
             className={inputCls}
           />
-          <button
-            type="submit"
-            className="link shrink-0 px-2"
-          >
+          <button type="submit" className="link shrink-0 px-2">
             Rename
           </button>
           {s.recipeCount === 0 ? (
@@ -94,10 +87,7 @@ export function ManageSections({
           placeholder="New section name"
           className={inputCls}
         />
-        <button
-          type="submit"
-          className="link shrink-0 px-2"
-        >
+        <button type="submit" className="link shrink-0 px-2">
           Add
         </button>
       </form>

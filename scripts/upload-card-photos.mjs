@@ -28,7 +28,10 @@ const MAP = {
   'cornbread.png': ['Cornbread and Muffins', 0],
   'muffin_rolls.png': ['Cornbread and Muffins', 1],
   'country_ham_casserole.png': ['Country Ham and Cornbread Casserole', 0],
-  'glory_crenshaw_snickerdoodle_cookies.png': ["Miss Glory's Snickerdoodles", 0],
+  'glory_crenshaw_snickerdoodle_cookies.png': [
+    "Miss Glory's Snickerdoodles",
+    0,
+  ],
   'graveyard_pudding.png': ['Graveyard Pudding', 0],
   'heavenly_hash_squares.png': ['Heavenly Hash Squares', 0],
   'hot_cocoa_from_scratch.png': ['Hot Cocoa', 0],
@@ -47,7 +50,9 @@ const MAP = {
 }
 
 const wrangler = (args) =>
-  execFileSync('npx', ['wrangler', ...args], { stdio: ['ignore', 'pipe', 'pipe'] })
+  execFileSync('npx', ['wrangler', ...args], {
+    stdio: ['ignore', 'pipe', 'pipe'],
+  })
 
 const tmp = mkdtempSync(join(tmpdir(), 'dinnertable-cards-'))
 const q = (v) => `'${String(v).replaceAll("'", "''")}'`
@@ -59,12 +64,22 @@ for (const [file, [title, sortOrder]] of Object.entries(MAP)) {
   // Same renditions the app's uploader produces: thumb ~640, full ~2200.
   const full = await src
     .clone()
-    .resize({ width: 2200, height: 2200, fit: 'inside', withoutEnlargement: true })
+    .resize({
+      width: 2200,
+      height: 2200,
+      fit: 'inside',
+      withoutEnlargement: true,
+    })
     .jpeg({ quality: 85 })
     .toBuffer({ resolveWithObject: true })
   const thumb = await src
     .clone()
-    .resize({ width: 640, height: 640, fit: 'inside', withoutEnlargement: true })
+    .resize({
+      width: 640,
+      height: 640,
+      fit: 'inside',
+      withoutEnlargement: true,
+    })
     .jpeg({ quality: 85 })
     .toBuffer({ resolveWithObject: true })
 
@@ -73,10 +88,18 @@ for (const [file, [title, sortOrder]] of Object.entries(MAP)) {
   writeFileSync(fullPath, full.data)
   writeFileSync(thumbPath, thumb.data)
 
-  for (const [size, path] of [['full', fullPath], ['thumb', thumbPath]]) {
+  for (const [size, path] of [
+    ['full', fullPath],
+    ['thumb', thumbPath],
+  ]) {
     wrangler([
-      'r2', 'object', 'put', `dinnertable-images/img/${id}/${size}`,
-      `--file=${path}`, '--content-type=image/jpeg', ...REMOTE,
+      'r2',
+      'object',
+      'put',
+      `dinnertable-images/img/${id}/${size}`,
+      `--file=${path}`,
+      '--content-type=image/jpeg',
+      ...REMOTE,
     ])
   }
 

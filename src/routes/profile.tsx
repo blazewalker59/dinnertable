@@ -60,11 +60,7 @@ function Profile() {
             className="field"
           />
         </label>
-        <button
-          type="submit"
-          disabled={saving}
-          className="btn-primary"
-        >
+        <button type="submit" disabled={saving} className="btn-primary">
           {saving ? 'Saving…' : saved ? 'Saved ✓' : 'Save'}
         </button>
       </form>
@@ -82,10 +78,7 @@ function Profile() {
           →
         </span>
       </Link>
-      <button
-        onClick={signOut}
-        className="mt-12 btn-danger"
-      >
+      <button onClick={signOut} className="mt-12 btn-danger">
         Sign out
       </button>
     </main>

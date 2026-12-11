@@ -1,11 +1,11 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+
+import { Route } from '@/routes/__root'
 
 // vi.mock rather than MSW: getMe is a TanStack Start server function that
 // needs the Start runtime to import. Only the static head() is under test.
 vi.mock('@/server/members', () => ({ getMe: vi.fn() }))
 vi.mock('@/server/recipes', () => ({ searchRecipes: vi.fn() }))
-
-import { Route } from '@/routes/__root'
 
 type Meta = { name?: string; property?: string; content?: string }
 

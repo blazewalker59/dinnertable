@@ -51,7 +51,7 @@ export function decodeEntities(s: string): string {
 function clean(v: unknown): string {
   if (typeof v !== 'string') return ''
   return decodeEntities(v.replace(/<[^>]*>/g, ' '))
-    .replace(/[ \t ]+/g, ' ')
+    .replace(/[ \t\u00a0]+/g, ' ')
     .trim()
 }
 
@@ -130,9 +130,13 @@ export function recipeFromJsonLd(html: string): LinkedRecipe | null {
   const instructions = steps(r.recipeInstructions)
   if (!title && !ingredients.length && !instructions.length) return null
   const yieldValue = Array.isArray(r.recipeYield)
-    ? r.recipeYield.map(clean).find((y) => /\D/.test(y)) ??
-      clean(r.recipeYield[0])
-    : clean(typeof r.recipeYield === 'number' ? String(r.recipeYield) : r.recipeYield)
+    ? (r.recipeYield.map(clean).find((y) => /\D/.test(y)) ??
+      clean(r.recipeYield[0]))
+    : clean(
+        typeof r.recipeYield === 'number'
+          ? String(r.recipeYield)
+          : r.recipeYield,
+      )
   return {
     title: title.slice(0, 200),
     servings: yieldValue || null,
@@ -151,12 +155,15 @@ export function recipeFromJsonLd(html: string): LinkedRecipe | null {
 export function htmlToText(html: string): string {
   return decodeEntities(
     html
-      .replace(/<(script|style|noscript|svg|nav|footer|header)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+      .replace(
+        /<(script|style|noscript|svg|nav|footer|header)[^>]*>[\s\S]*?<\/\1>/gi,
+        ' ',
+      )
       .replace(/<!--[\s\S]*?-->/g, ' ')
       .replace(/<\/(p|div|li|h[1-6]|tr|br)>|<br\s*\/?>/gi, '\n')
       .replace(/<[^>]+>/g, ' '),
   )
-    .replace(/[ \t ]+/g, ' ')
+    .replace(/[ \t\u00a0]+/g, ' ')
     .replace(/\s*\n\s*/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim()

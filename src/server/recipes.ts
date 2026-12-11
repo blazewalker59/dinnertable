@@ -2,17 +2,12 @@ import { createServerFn } from '@tanstack/react-start'
 import { notFound } from '@tanstack/react-router'
 import { and, asc, count, desc, eq, isNull, sql } from 'drizzle-orm'
 import { db } from '../db'
-import {
-  favorites,
-  members,
-  recipes,
-  sections,
-} from '../db/schema'
-import { currentMember } from './auth'
+import { favorites, members, recipes, sections } from '../db/schema'
 import { validateFields } from '../lib/recipe-fields'
-import type { RecipeFields } from '../lib/recipe-fields'
+import { currentMember } from './auth'
 import { imagesForRecipe, withFirstImage } from './images-store'
 import { insertRecipe, searchRecipeRows } from './recipe-store'
+import type { RecipeFields } from '../lib/recipe-fields'
 
 export type { RecipeFields } from '../lib/recipe-fields'
 
@@ -55,7 +50,6 @@ export const recentRecipes = createServerFn().handler(async () => {
   return withFirstImage(rows)
 })
 
-
 export const getSection = createServerFn()
   .inputValidator((id: number) => id)
   .handler(async ({ data: sectionId }) => {
@@ -77,10 +71,7 @@ export const getSection = createServerFn()
       .from(recipes)
       .leftJoin(
         favorites,
-        and(
-          eq(favorites.recipeId, recipes.id),
-          eq(favorites.memberId, me.id),
-        ),
+        and(eq(favorites.recipeId, recipes.id), eq(favorites.memberId, me.id)),
       )
       .where(and(eq(recipes.sectionId, sectionId), notDeleted))
       .orderBy(asc(recipes.title))
@@ -114,10 +105,7 @@ export const getRecipe = createServerFn()
         .select()
         .from(favorites)
         .where(
-          and(
-            eq(favorites.recipeId, recipeId),
-            eq(favorites.memberId, me.id),
-          ),
+          and(eq(favorites.recipeId, recipeId), eq(favorites.memberId, me.id)),
         ),
     ])
     return { ...row, images, isFavorite: !!fav }

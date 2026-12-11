@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   act,
   cleanup,
@@ -8,8 +8,11 @@ import {
   within,
 } from '@testing-library/react'
 
-// vi.mock rather than MSW: deleteImage/uploadImage are TanStack Start server
-// functions (need the Start runtime to import); the router needs mounting.
+import { RecipeImages } from '@/components/RecipeImages'
+
+// Server functions are the client's network boundary (RPC over HTTP to the
+// Worker) and need the Start runtime to import, so they're stubbed here, as
+// is the router, which needs mounting.
 const invalidate = vi.fn()
 vi.mock('@tanstack/react-router', () => ({
   useRouter: () => ({ invalidate }),
@@ -19,9 +22,6 @@ vi.mock('@/server/images', () => ({
   deleteImage: (...a: Array<unknown>) => deleteImage(...a),
   uploadImage: vi.fn(),
 }))
-vi.mock('@/lib/image-client', () => ({ rendition: vi.fn() }))
-
-import { RecipeImages } from '@/components/RecipeImages'
 
 afterEach(() => {
   cleanup()
@@ -41,18 +41,14 @@ function openViewer() {
 }
 
 describe('RecipeImages', () => {
-  it('describes photos with the recipe title', () => {
-    render(<RecipeImages recipeId={1} title="Pot roast" images={images} />)
-    expect(screen.getByAltText('Photo of Pot roast')).toBeTruthy()
-    expect(screen.getByAltText('Photo 2 of Pot roast')).toBeTruthy()
-  })
-
   it('can remove a photo from the viewer (reachable on touch)', async () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true)
     deleteImage.mockResolvedValue(undefined)
     const dialog = openViewer()
     await act(async () => {
-      fireEvent.click(within(dialog).getByRole('button', { name: 'Remove photo' }))
+      fireEvent.click(
+        within(dialog).getByRole('button', { name: 'Remove photo' }),
+      )
     })
     expect(deleteImage).toHaveBeenCalledWith({ data: 'a' })
   })

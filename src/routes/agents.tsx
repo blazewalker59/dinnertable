@@ -1,11 +1,7 @@
 import { Link, createFileRoute, useRouter } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { CopyButton } from '../components/CopyButton'
-import {
-  createApiToken,
-  listApiTokens,
-  revokeApiToken,
-} from '../server/agents'
+import { createApiToken, listApiTokens, revokeApiToken } from '../server/agents'
 
 // Tokens that let a member's AI agent use the recipe book as them, over
 // MCP at /mcp (ADR-0015).
@@ -130,7 +126,11 @@ function AgentsPage() {
               {error}
             </p>
           )}
-          <button type="submit" disabled={busy || !name.trim()} className="btn-primary">
+          <button
+            type="submit"
+            disabled={busy || !name.trim()}
+            className="btn-primary"
+          >
             {busy ? 'Creating…' : 'Create token'}
           </button>
         </form>

@@ -69,10 +69,16 @@ export function Landing() {
             </span>
           </a>
           <div className="flex items-center gap-1 sm:gap-4">
-            <a href="#how" className="link hidden px-2 font-normal sm:inline-flex">
+            <a
+              href="#how"
+              className="link hidden px-2 font-normal sm:inline-flex"
+            >
               How it works
             </a>
-            <a href="#peek" className="link hidden px-2 font-normal sm:inline-flex">
+            <a
+              href="#peek"
+              className="link hidden px-2 font-normal sm:inline-flex"
+            >
               Take a peek
             </a>
             <Link to="/login" className="btn-primary rounded-full px-5">
@@ -113,8 +119,7 @@ function Hero() {
     >
       <div>
         <p className="flex items-center gap-2 text-sm font-semibold tracking-wide text-petal-deep uppercase">
-          <Sprig className="h-4 w-8" />
-          A family recipe shelf
+          <Sprig className="h-4 w-8" />A family recipe shelf
         </p>
         <h1
           id="hero-title"
@@ -124,9 +129,9 @@ function Hero() {
           <em className="font-medium text-leaf-deep">table</em>.
         </h1>
         <p className="mt-5 max-w-xl text-lg leading-8 text-ink-soft">
-          Save the dishes that taste like home — typed up, or straight from
-          the stained, handwritten card. Share them with everyone at the
-          table, then cook from them in stove mode.
+          Save the dishes that taste like home — typed up, or straight from the
+          stained, handwritten card. Share them with everyone at the table, then
+          cook from them in stove mode.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
           <GoogleSignIn label="Sign in with Google" />
@@ -167,7 +172,9 @@ function HeroIllustration() {
           <li>4 Tbsp butter — melted in the pan!</li>
           <li className="text-leaf-deep">
             heat the skillet first{' '}
-            <span className="font-sans text-base text-petal-accent">{'♥\uFE0E'}</span>
+            <span className="font-sans text-base text-petal-accent">
+              {'♥\uFE0E'}
+            </span>
           </li>
         </ul>
         <figcaption className="absolute -bottom-3 right-4 rounded-full bg-card px-2.5 py-0.5 text-xs font-semibold text-ink-soft shadow-sm">
@@ -194,7 +201,14 @@ function Pot({ className = '' }: { className?: string }) {
       </g>
       {/* lid */}
       <ellipse cx="122" cy="98" rx="86" ry="14" fill="var(--color-leaf-deep)" />
-      <rect x="110" y="78" width="24" height="12" rx="6" fill="var(--color-wood-deep)" />
+      <rect
+        x="110"
+        y="78"
+        width="24"
+        height="12"
+        rx="6"
+        fill="var(--color-wood-deep)"
+      />
       <ellipse cx="122" cy="92" rx="62" ry="8" fill="#5f7d5f" />
       {/* body */}
       <path
@@ -206,12 +220,31 @@ function Pot({ className = '' }: { className?: string }) {
         fill="#45604a"
       />
       {/* handles */}
-      <path d="M40 120h-14a10 10 0 0 0 0 20h14" stroke="var(--color-leaf-deep)" strokeWidth="8" />
-      <path d="M204 120h14a10 10 0 0 1 0 20h-14" stroke="var(--color-leaf-deep)" strokeWidth="8" />
+      <path
+        d="M40 120h-14a10 10 0 0 0 0 20h14"
+        stroke="var(--color-leaf-deep)"
+        strokeWidth="8"
+      />
+      <path
+        d="M204 120h14a10 10 0 0 1 0 20h-14"
+        stroke="var(--color-leaf-deep)"
+        strokeWidth="8"
+      />
       {/* a painted sprig on the enamel */}
-      <path d="M80 172c20-4 48-10 66-26" stroke="var(--color-cream)" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M100 168c-2-7 2-12 9-13 0 7-3 11-9 13z" fill="var(--color-leaf)" />
-      <path d="M118 161c-3-6 0-12 7-14 1 7-1 12-7 14z" fill="var(--color-leaf)" />
+      <path
+        d="M80 172c20-4 48-10 66-26"
+        stroke="var(--color-cream)"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M100 168c-2-7 2-12 9-13 0 7-3 11-9 13z"
+        fill="var(--color-leaf)"
+      />
+      <path
+        d="M118 161c-3-6 0-12 7-14 1 7-1 12-7 14z"
+        fill="var(--color-leaf)"
+      />
       <circle cx="146" cy="146" r="5" fill="var(--color-petal)" />
       <circle cx="146" cy="146" r="2" fill="var(--color-petal-accent)" />
     </svg>
@@ -237,8 +270,19 @@ const STEPS = [
     icon: (
       <>
         <circle cx="9" cy="9" r="3" stroke="currentColor" strokeWidth="1.8" />
-        <circle cx="16.5" cy="10" r="2.5" stroke="currentColor" strokeWidth="1.8" />
-        <path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M14.5 15c2.6-.4 4.8.8 5.5 3.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <circle
+          cx="16.5"
+          cy="10"
+          r="2.5"
+          stroke="currentColor"
+          strokeWidth="1.8"
+        />
+        <path
+          d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M14.5 15c2.6-.4 4.8.8 5.5 3.5"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
       </>
     ),
   },
@@ -247,8 +291,18 @@ const STEPS = [
     body: 'Stove mode is made for a phone propped by the burner: big type, ingredients you tick off as they go in, numbered steps, and a switch that keeps the screen awake.',
     icon: (
       <>
-        <path d="M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-4z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-        <path d="M9 4c-1 1.5 1 2.5 0 4M13 4c-1 1.5 1 2.5 0 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <path
+          d="M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-4z"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M9 4c-1 1.5 1 2.5 0 4M13 4c-1 1.5 1 2.5 0 4"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
       </>
     ),
   },
@@ -273,7 +327,12 @@ function HowItWorks() {
             >
               <div className="flex items-center gap-3">
                 <span className="grid size-11 place-items-center rounded-full bg-leaf/30 text-leaf-deep">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden className="size-6">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden
+                    className="size-6"
+                  >
                     {s.icon}
                   </svg>
                 </span>
@@ -305,8 +364,8 @@ function Peek() {
           The shelf, and stove mode
         </SectionTitle>
         <p className="mx-auto mt-3 max-w-xl text-center text-sm text-ink-soft">
-          Sample recipes and names, made up for this page. Go ahead and tick
-          off an ingredient.
+          Sample recipes and names, made up for this page. Go ahead and tick off
+          an ingredient.
         </p>
 
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1.15fr_1fr]">
@@ -348,7 +407,9 @@ function SampleShelf() {
   return (
     <BrowserFrame label="Sample of the recipe shelf">
       <div className="px-4 py-5 sm:px-6">
-        <p className="text-sm font-semibold text-petal-deep">Our family’s recipes</p>
+        <p className="text-sm font-semibold text-petal-deep">
+          Our family’s recipes
+        </p>
         <p className="mt-0.5 font-display text-2xl font-semibold tracking-tight">
           The family recipe shelf
         </p>
@@ -358,19 +419,25 @@ function SampleShelf() {
               key={s.name}
               className="rounded-2xl border border-line bg-gradient-to-br from-petal/30 via-card to-leaf/15 px-4 py-3 shadow-sm"
             >
-              <div className="font-display font-semibold sm:text-lg">{s.name}</div>
+              <div className="font-display font-semibold sm:text-lg">
+                {s.name}
+              </div>
               <div className="text-sm text-ink-soft">{s.count} recipes</div>
             </li>
           ))}
         </ul>
-        <p className="mt-6 mb-2 font-display text-xl font-semibold">Recently added</p>
+        <p className="mt-6 mb-2 font-display text-xl font-semibold">
+          Recently added
+        </p>
         <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
           {SAMPLE_RECENT.map((r) => (
             <li key={r.title} className="flex items-center gap-3 px-4 py-3">
               <span
                 aria-hidden
                 className={`grid size-12 shrink-0 place-items-center rounded-xl border border-line ${
-                  r.card ? 'index-card [--head:0.9rem] [--rule:0.5rem]' : 'bg-cream'
+                  r.card
+                    ? 'index-card [--head:0.9rem] [--rule:0.5rem]'
+                    : 'bg-cream'
                 }`}
               >
                 {!r.card && <Sprig className="h-4 w-8" />}
@@ -379,7 +446,10 @@ function SampleShelf() {
                 <span className="block font-semibold">
                   {r.title}
                   {r.fav && (
-                    <span className="ml-1.5 text-petal-accent" aria-label="Favorited">
+                    <span
+                      className="ml-1.5 text-petal-accent"
+                      aria-label="Favorited"
+                    >
                       ♥
                     </span>
                   )}
@@ -409,7 +479,9 @@ function SampleStove() {
         className="max-h-[38rem] overflow-y-auto rounded-[2rem] bg-cream px-5 pt-6 pb-8"
       >
         <div className="flex items-center justify-between">
-          <span className="text-sm font-semibold text-leaf-deep">← Breads &amp; Biscuits</span>
+          <span className="text-sm font-semibold text-leaf-deep">
+            ← Breads &amp; Biscuits
+          </span>
           <span className="rounded-full bg-petal/50 px-2.5 py-0.5 text-xs font-semibold text-petal-deep">
             Sample
           </span>
@@ -421,7 +493,10 @@ function SampleStove() {
           From {SAMPLE.from} · {SAMPLE.servings}
         </p>
         <span className="mt-3 inline-flex min-h-11 items-center gap-3 rounded-full border border-line bg-card py-1.5 pr-4 pl-1.5 text-sm font-semibold">
-          <span aria-hidden className="relative h-7 w-12 rounded-full bg-leaf-deep after:absolute after:top-1 after:left-6 after:size-5 after:rounded-full after:bg-white after:shadow" />
+          <span
+            aria-hidden
+            className="relative h-7 w-12 rounded-full bg-leaf-deep after:absolute after:top-1 after:left-6 after:size-5 after:rounded-full after:bg-white after:shadow"
+          />
           Screen stays on
         </span>
         <StoveHeading>Ingredients</StoveHeading>
@@ -471,7 +546,10 @@ const FEATURES = [
 
 function Features() {
   return (
-    <section aria-labelledby="features-title" className="border-y border-line bg-cream">
+    <section
+      aria-labelledby="features-title"
+      className="border-y border-line bg-cream"
+    >
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
         <SectionTitle id="features-title" eyebrow="The little things">
           Made for a real kitchen
@@ -481,7 +559,9 @@ function Features() {
             <li key={f.title} className="flex gap-3">
               <Sprig className="mt-1.5 h-3 w-6 shrink-0" />
               <div>
-                <h3 className="font-display text-lg font-semibold">{f.title}</h3>
+                <h3 className="font-display text-lg font-semibold">
+                  {f.title}
+                </h3>
                 <p className="mt-1 leading-7 text-ink-soft">{f.body}</p>
               </div>
             </li>
@@ -507,10 +587,13 @@ function PullUpAChair() {
           dinnertable is private to one family. If you’ve been invited, sign in
           with the Google account your invitation went to.
         </p>
-        <GoogleSignIn label="Sign in with Google" className="mt-8 flex flex-col items-center" />
+        <GoogleSignIn
+          label="Sign in with Google"
+          className="mt-8 flex flex-col items-center"
+        />
         <p className="mx-auto mt-6 max-w-sm text-sm text-ink-soft">
-          Not on the list yet? Ask whoever keeps your family’s shelf to add
-          your email.
+          Not on the list yet? Ask whoever keeps your family’s shelf to add your
+          email.
         </p>
       </div>
       {/* The edge of the wooden table. */}
@@ -526,11 +609,34 @@ function PullUpAChair() {
 function PlaceSetting({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 220 110" aria-hidden className={className} fill="none">
-      <path d="M58 22h104l-10 80H68z" fill="var(--color-petal)" opacity="0.55" />
-      <circle cx="110" cy="58" r="44" fill="var(--color-card)" stroke="var(--color-line-strong)" strokeOpacity="0.5" strokeWidth="2" />
-      <circle cx="110" cy="58" r="31" stroke="var(--color-line)" strokeWidth="2" />
+      <path
+        d="M58 22h104l-10 80H68z"
+        fill="var(--color-petal)"
+        opacity="0.55"
+      />
+      <circle
+        cx="110"
+        cy="58"
+        r="44"
+        fill="var(--color-card)"
+        stroke="var(--color-line-strong)"
+        strokeOpacity="0.5"
+        strokeWidth="2"
+      />
+      <circle
+        cx="110"
+        cy="58"
+        r="31"
+        stroke="var(--color-line)"
+        strokeWidth="2"
+      />
       <g transform="translate(94 50)">
-        <path d="M4 14 C 10 12, 22 10, 30 2" stroke="var(--color-leaf-deep)" strokeWidth="1.5" strokeLinecap="round" />
+        <path
+          d="M4 14 C 10 12, 22 10, 30 2"
+          stroke="var(--color-leaf-deep)"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
         <path d="M11 13c-1-4 1-6 4-7 0 4-1 6-4 7z" fill="var(--color-leaf)" />
         <circle cx="29" cy="3" r="3" fill="var(--color-petal-accent)" />
       </g>
@@ -539,7 +645,13 @@ function PlaceSetting({ className = '' }: { className?: string }) {
         <path d="M40 18v22M34 18v16M46 18v16M34 34c0 6 12 6 12 0M40 40v56" />
       </g>
       {/* knife */}
-      <path d="M180 96V20c8 6 10 22 6 36h-6" stroke="var(--color-wood-deep)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M180 96V20c8 6 10 22 6 36h-6"
+        stroke="var(--color-wood-deep)"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   )
 }
@@ -555,7 +667,9 @@ function SectionTitle({
 }) {
   return (
     <div className="text-center">
-      <p className="font-hand text-2xl font-semibold text-petal-deep">{eyebrow}</p>
+      <p className="font-hand text-2xl font-semibold text-petal-deep">
+        {eyebrow}
+      </p>
       <h2
         id={id}
         className="mt-1 font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl"

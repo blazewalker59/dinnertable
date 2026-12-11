@@ -2,21 +2,31 @@
   "name": "dinnertable",
   "private": true,
   "type": "module",
+  "packageManager": "bun@1.4.5",
   "imports": {
     "#/*": "./src/*"
   },
   "scripts": {
     "dev": "vite dev --port 3000",
     "generate-routes": "tsr generate",
-    "build": "vite build",
-    "preview": "npm run build && vite preview",
+    "preview": "bun run build && vite preview",
+    "fmt": "prettier --write --cache --log-level warn .",
+    "fmt:check": "prettier --check --cache --log-level warn .",
+    "lint": "eslint --cache --cache-location node_modules/.cache/eslint/ --cache-strategy content --max-warnings 0 .",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "deploy": "npm run build && wrangler deploy",
+    "test:model": "tear test src/__tests__/model/*.tear.ts --seeds 1..2 --runs 25",
+    "build": "vite build",
+    "ci": "bun run fmt:check && bun run lint && bun run typecheck && bun run test && bun run test:model && bun run build",
+    "nightly": "PBT_PROFILE=nightly bun run test && tear test src/__tests__/model/*.tear.ts --time ${TEAR_TIME:-10m} --runs 1000000 --schedule pct --keep-going --json --out .tear-report.json",
+    "migrate:remote": "wrangler d1 migrations apply dinnertable --remote",
+    "deploy:dist": "wrangler deploy --config dist/server/wrangler.json",
+    "smoke": "curl -fsS --retry 5 --retry-delay 3 --retry-all-errors \"${HEALTH_URL:-https://dinnertable.cc/health}\"",
+    "ship": "bun run ci && bun run migrate:remote && bun run deploy:dist && bun run smoke",
     "cf-typegen": "wrangler types",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "wrangler d1 migrations apply dinnertable --local",
-    "db:migrate:remote": "wrangler d1 migrations apply dinnertable --remote",
-    "auth:generate": "npx @better-auth/cli@latest generate --config src/lib/auth-cli.ts --output drizzle/auth-schema.ts"
+    "auth:generate": "bunx @better-auth/cli@1.4.21 generate --config src/lib/auth-cli.ts --output drizzle/auth-schema.ts"
   },
   "dependencies": {
     "@cloudflare/vite-plugin": "^1.26.0",
@@ -32,11 +42,14 @@
     "lucide-react": "^0.545.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "tailwindcss": "^4.1.18"
+    "tailwindcss": "^4.1.18",
+    "zod": "4.4.3"
   },
   "devDependencies": {
+    "@anomaly/tear": "0.3.1",
     "@tailwindcss/typography": "^0.5.16",
     "@tanstack/devtools-vite": "latest",
+    "@tanstack/eslint-config": "0.3.4",
     "@tanstack/router-cli": "^1.132.0",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/react": "^16.3.0",
@@ -45,17 +58,14 @@
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.0.1",
     "drizzle-kit": "^0.31.10",
+    "eslint": "9.39.5",
+    "eslint-plugin-react-hooks": "7.1.1",
     "jsdom": "^28.1.0",
     "playwright-core": "^1.61.1",
+    "prettier": "3.9.6",
     "typescript": "^6.0.2",
     "vite": "^8.0.0",
     "vitest": "^4.1.5",
     "wrangler": "^4.107.0"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "lightningcss"
-    ]
   }
 }

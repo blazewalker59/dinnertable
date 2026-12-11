@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import type { RecipeFields } from '../server/recipes'
 import { createSection } from '../server/sections'
+import type { RecipeFields } from '../server/recipes'
 
 const inputCls = 'field'
 const labelCls = 'mb-1 block text-sm font-semibold'

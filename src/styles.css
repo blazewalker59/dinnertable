@@ -1,14 +1,14 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @plugin "@tailwindcss/typography";
 
 /* Fresh, light, floral (ADR-0011): warm cream, soft rose + sage accents,
    serif display for headings, high-legibility body for reading at the stove.
    Fonts load from <link>s in __root.tsx (a CSS @import blocks rendering). */
 @theme {
-  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: 'Nunito Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
   /* Recipe-card handwriting, public homepage only. */
-  --font-hand: "Caveat", "Bradley Hand", cursive;
+  --font-hand: 'Caveat', 'Bradley Hand', cursive;
 
   --color-cream: #fdfbf6;
   --color-card: #ffffff;
@@ -55,7 +55,10 @@ body {
   font-size: var(--text-sm);
   line-height: var(--text-sm--line-height);
   font-weight: 600;
-  transition: color 150ms, background-color 150ms, border-color 150ms;
+  transition:
+    color 150ms,
+    background-color 150ms,
+    border-color 150ms;
   &:disabled {
     opacity: 0.5;
   }
@@ -120,8 +123,16 @@ body {
 .linen {
   background-color: var(--color-linen);
   background-image:
-    repeating-linear-gradient(0deg, rgb(122 85 54 / 0.035) 0 1px, transparent 1px 4px),
-    repeating-linear-gradient(90deg, rgb(122 85 54 / 0.03) 0 1px, transparent 1px 5px);
+    repeating-linear-gradient(
+      0deg,
+      rgb(122 85 54 / 0.035) 0 1px,
+      transparent 1px 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgb(122 85 54 / 0.03) 0 1px,
+      transparent 1px 5px
+    );
 }
 
 /* A ruled index card: a rose header rule, then faint sage lines that the
@@ -130,9 +141,20 @@ body {
   --rule: 1.75rem;
   background-color: #fffdf8;
   background-image:
-    linear-gradient(to bottom, transparent calc(var(--head) - 2px), rgb(194 98 111 / 0.55) calc(var(--head) - 2px) var(--head), transparent var(--head)),
-    repeating-linear-gradient(to bottom, transparent 0 calc(var(--rule) - 1px), rgb(79 107 79 / 0.16) calc(var(--rule) - 1px) var(--rule));
-  background-position: 0 0, 0 var(--head);
+    linear-gradient(
+      to bottom,
+      transparent calc(var(--head) - 2px),
+      rgb(194 98 111 / 0.55) calc(var(--head) - 2px) var(--head),
+      transparent var(--head)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--rule) - 1px),
+      rgb(79 107 79 / 0.16) calc(var(--rule) - 1px) var(--rule)
+    );
+  background-position:
+    0 0,
+    0 var(--head);
   background-repeat: no-repeat, repeat;
   /* pt-4 + title row (2.5rem) + attribution row (one rule). */
   --head: 5.25rem;

@@ -33,10 +33,7 @@ export const ADD_INSTRUCTIONS =
 const ImageInput = z
   .object({
     url: z.url().optional().describe('An http(s) URL to fetch the image from.'),
-    data: z
-      .string()
-      .optional()
-      .describe('Base64 image bytes, or a data: URL.'),
+    data: z.string().optional().describe('Base64 image bytes, or a data: URL.'),
     mimeType: z
       .string()
       .optional()
@@ -86,7 +83,8 @@ async function fetchLimited(
   const declared = Number(res.headers.get('content-length'))
   if (declared > maxBytes) throw new UserError('That file is too large.')
   const bytes = await res.arrayBuffer()
-  if (bytes.byteLength > maxBytes) throw new UserError('That file is too large.')
+  if (bytes.byteLength > maxBytes)
+    throw new UserError('That file is too large.')
   return {
     bytes,
     type: (res.headers.get('content-type') ?? '').split(';')[0].trim(),
@@ -137,9 +135,12 @@ async function resolveSection(
   suggested?: string | null,
 ): Promise<{ id: number; name: string }> {
   const list = await allSections()
-  if (list.length === 0) throw new UserError('The recipe book has no sections yet.')
+  if (list.length === 0)
+    throw new UserError('The recipe book has no sections yet.')
   const find = (n?: string | null) =>
-    n ? list.find((s) => s.name.toLowerCase() === n.trim().toLowerCase()) : undefined
+    n
+      ? list.find((s) => s.name.toLowerCase() === n.trim().toLowerCase())
+      : undefined
   if (asked) {
     const s = find(asked)
     if (!s)
@@ -166,7 +167,10 @@ async function sameTitle(title: string, exceptId: number) {
   return rows
 }
 
-export function dinnertableTools(caller: Caller, origin: string): Array<McpTool> {
+export function dinnertableTools(
+  caller: Caller,
+  origin: string,
+): Array<McpTool> {
   const urlOf = (id: number) => `${origin}/recipes/${id}`
   const read = readTools(caller, urlOf)
   return caller.scopes.includes('add')
@@ -174,7 +178,10 @@ export function dinnertableTools(caller: Caller, origin: string): Array<McpTool>
     : read
 }
 
-function readTools(caller: Caller, urlOf: (id: number) => string): Array<McpTool> {
+function readTools(
+  caller: Caller,
+  urlOf: (id: number) => string,
+): Array<McpTool> {
   return [
     tool({
       name: 'search_recipes',
@@ -198,7 +205,8 @@ function readTools(caller: Caller, urlOf: (id: number) => string): Array<McpTool
     tool({
       name: 'list_sections',
       title: 'Recipe sections',
-      description: 'The recipe book’s sections, with how many recipes each holds.',
+      description:
+        'The recipe book’s sections, with how many recipes each holds.',
       input: z.object({}),
       call: async () => ({
         sections: await db()
@@ -227,7 +235,9 @@ function readTools(caller: Caller, urlOf: (id: number) => string): Array<McpTool
       call: async ({ sectionId, favoritesOnly }) => {
         const filters = [
           isNull(recipes.deletedAt),
-          sectionId === undefined ? undefined : eq(recipes.sectionId, sectionId),
+          sectionId === undefined
+            ? undefined
+            : eq(recipes.sectionId, sectionId),
           favoritesOnly ? eq(favorites.memberId, caller.memberId) : undefined,
         ]
         const base = db()
@@ -239,9 +249,10 @@ function readTools(caller: Caller, urlOf: (id: number) => string): Array<McpTool
           })
           .from(recipes)
           .innerJoin(sections, eq(sections.id, recipes.sectionId))
-        const rows = await (favoritesOnly
-          ? base.innerJoin(favorites, eq(favorites.recipeId, recipes.id))
-          : base
+        const rows = await (
+          favoritesOnly
+            ? base.innerJoin(favorites, eq(favorites.recipeId, recipes.id))
+            : base
         )
           .where(and(...filters))
           .orderBy(asc(recipes.title))
@@ -352,7 +363,10 @@ const OptionalFields = {
     ),
 }
 
-function addTools(caller: Caller, urlOf: (id: number) => string): Array<McpTool> {
+function addTools(
+  caller: Caller,
+  urlOf: (id: number) => string,
+): Array<McpTool> {
   /** Save a recipe, attach any photos, and report it with duplicates. */
   async function save(
     fields: {
@@ -475,7 +489,7 @@ function addTools(caller: Caller, urlOf: (id: number) => string): Array<McpTool>
           const text = htmlToText(html)
           if (text.length < 50)
             throw new UserError(
-              "That page has almost no text (it may need JavaScript). Send a screenshot instead.",
+              'That page has almost no text (it may need JavaScript). Send a screenshot instead.',
             )
           try {
             found = await extractFromText(text)
@@ -487,8 +501,11 @@ function addTools(caller: Caller, urlOf: (id: number) => string): Array<McpTool>
           }
         }
         const section = await resolveSection(sectionName, found.sectionName)
-        const notes = [found.notes, `Source: ${url}`].filter(Boolean).join('\n\n')
-        const { title, servings, attribution, ingredients, instructions } = found
+        const notes = [found.notes, `Source: ${url}`]
+          .filter(Boolean)
+          .join('\n\n')
+        const { title, servings, attribution, ingredients, instructions } =
+          found
         return {
           ...(await save(
             { title, servings, attribution, ingredients, instructions, notes },
