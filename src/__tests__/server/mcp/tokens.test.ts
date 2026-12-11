@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { sqliteDb } from '@test/sqlite-db'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { bindSqliteDb } from '@test/sqlite-db'
 
 import {
   REQUESTS_PER_MINUTE,
@@ -9,11 +9,6 @@ import {
   newToken,
   verifyToken,
 } from '@/server/mcp/tokens'
-
-// vi.mock rather than MSW: this is D1 through Drizzle, not HTTP. The app's
-// db() is pointed at a real in-memory SQLite with every migration applied.
-const state = vi.hoisted(() => ({ db: null as unknown }))
-vi.mock('@/db', () => ({ db: () => state.db }))
 
 describe('API tokens', () => {
   it('are long, random and URL-safe', () => {
@@ -38,12 +33,13 @@ describe('API tokens', () => {
 })
 
 describe('verifyToken', () => {
-  let sqlite: ReturnType<typeof sqliteDb>['sqlite']
+  let sqlite: ReturnType<typeof bindSqliteDb>['sqlite']
 
+  // A real SQLite with every migration, bound as env.DB for the app's db().
+  // Revocation and storage over sequences of calls are in the model test
+  // (src/__tests__/model/mcp-tokens.tear.ts); these are single examples.
   beforeEach(() => {
-    const made = sqliteDb()
-    sqlite = made.sqlite
-    state.db = made.db
+    sqlite = bindSqliteDb().sqlite
     sqlite.exec(
       "INSERT INTO members (id, email, display_name) VALUES (1, 'blaze@example.com', 'Blaze')",
     )
@@ -65,11 +61,8 @@ describe('verifyToken', () => {
     expect(stored[0]).toMatchObject({ prefix: token.slice(0, 10) })
   })
 
-  it('refuses unknown and revoked tokens', async () => {
+  it('refuses an unknown token', async () => {
     expect(await verifyToken(newToken())).toBeNull()
-    const { token } = await createToken(1, 'Old')
-    sqlite.exec('UPDATE api_tokens SET revoked_at = unixepoch()')
-    expect(await verifyToken(token)).toBeNull()
   })
 
   it(`allows ${REQUESTS_PER_MINUTE} requests a minute, then says how long to wait`, async () => {

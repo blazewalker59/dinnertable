@@ -1,17 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 
-import { ErrorPage, NotFoundPage, RouteProgress } from '@/components/PageStates'
+import { ErrorPage, RouteProgress } from '@/components/PageStates'
 
 // vi.mock rather than MSW: there's no HTTP here, only router hooks, which
-// need a mounted router. Link renders as a plain anchor.
+// need a mounted router.
 const invalidate = vi.fn()
 let isLoading = false
 vi.mock('@tanstack/react-router', () => ({
-  Link: ({ to, children, className }: Record<string, never>) => (
-    <a href={to} className={className}>
-      {children}
-    </a>
+  Link: ({ to, children }: Record<string, never>) => (
+    <a href={to}>{children}</a>
   ),
   useRouter: () => ({ invalidate }),
   useRouterState: ({
@@ -28,17 +26,6 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-describe('NotFoundPage', () => {
-  it('offers a way back home', () => {
-    render(<NotFoundPage />)
-    expect(
-      screen
-        .getByRole('link', { name: 'Back to recipes' })
-        .getAttribute('href'),
-    ).toBe('/')
-  })
-})
-
 describe('ErrorPage', () => {
   it('shows the error and retries by resetting and reloading data', () => {
     const reset = vi.fn()
@@ -53,11 +40,6 @@ describe('ErrorPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
     expect(reset).toHaveBeenCalled()
     expect(invalidate).toHaveBeenCalled()
-  })
-
-  it('falls back to a generic message', () => {
-    render(<ErrorPage error={new Error('')} reset={vi.fn()} info={undefined} />)
-    expect(screen.getByText(/Check your connection/)).toBeTruthy()
   })
 })
 

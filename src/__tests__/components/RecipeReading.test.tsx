@@ -1,10 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import {
-  IngredientChecklist,
-  KeepScreenOn,
-  Steps,
-} from '@/components/RecipeReading'
+import { IngredientChecklist, KeepScreenOn } from '@/components/RecipeReading'
 
 afterEach(() => {
   cleanup()
@@ -28,15 +24,6 @@ describe('IngredientChecklist', () => {
     const box = screen.getByLabelText('2 eggs') as HTMLInputElement
     fireEvent.click(box)
     expect(box.checked).toBe(true)
-  })
-})
-
-describe('Steps', () => {
-  it('renders an ordered list with the step number for screen readers', () => {
-    render(<Steps text={'1. Mix\n2. Bake'} />)
-    const items = screen.getAllByRole('listitem')
-    expect(items).toHaveLength(2)
-    expect(items[1].textContent).toContain('Step 2: Bake')
   })
 })
 

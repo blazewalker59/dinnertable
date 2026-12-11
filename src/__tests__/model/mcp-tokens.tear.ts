@@ -9,10 +9,11 @@
  *   tear test src/__tests__/model/mcp-tokens.tear.ts --runs 200
  */
 import { assert, choice, expect, host, test } from '@anomaly/tear/mbt'
-import type { Choice } from '@anomaly/tear/mbt'
 import { env } from '../_setup/cloudflare-workers'
 
 // Under Bun, `cloudflare:workers` is the same stand-in vitest aliases it to.
+import type { Choice } from '@anomaly/tear/mbt'
+
 ;(
   globalThis as unknown as {
     Bun: {
@@ -35,7 +36,7 @@ import { env } from '../_setup/cloudflare-workers'
       loader: 'object',
     })),
 })
-const { useSqliteDb } = await import('../_setup/sqlite-db')
+const { bindSqliteDb } = await import('../_setup/sqlite-db')
 const { serveMcp } = await import('../../server/mcp/endpoint')
 const { createToken, revokeToken } = await import('../../server/mcp/tokens')
 
@@ -58,7 +59,7 @@ interface Token {
 }
 
 interface App {
-  sqlite: ReturnType<typeof useSqliteDb>['sqlite']
+  sqlite: ReturnType<typeof bindSqliteDb>['sqlite']
   /** Tokens as created, by creation order. Plaintext lives only here. */
   tokens: Array<Token>
 }
@@ -78,7 +79,7 @@ interface State {
 
 const mcp = host<App, Act, Reply, Snap>({
   open() {
-    const { sqlite } = useSqliteDb()
+    const { sqlite } = bindSqliteDb()
     sqlite.exec(`
       INSERT INTO members (id, email, display_name) VALUES (1, 'a@example.com', 'A'), (2, 'b@example.com', 'B');
       INSERT INTO sections (id, name, sort_order) VALUES (1, 'Mains', 0);

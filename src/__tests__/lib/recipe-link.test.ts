@@ -165,7 +165,7 @@ describe('htmlToText', () => {
       expect(text, 'no-tag-brackets').not.toMatch(/[<>]/)
       expect(text, 'nothing-hidden').not.toContain(HIDDEN)
       expect(text, 'trimmed').toBe(text.trim())
-      expect(text, 'no-runs-of-spaces').not.toMatch(/[ \t ]{2}/)
+      expect(text, 'no-runs-of-spaces').not.toMatch(/[ \t\u00a0]{2}/)
       expect(text, 'at-most-one-blank-line').not.toMatch(/\n{3}/)
       let from = 0
       for (const w of pieces.filter((p) => VISIBLE.test(p))) {

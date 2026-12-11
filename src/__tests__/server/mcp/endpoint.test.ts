@@ -4,24 +4,23 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { env } from 'cloudflare:workers'
-import { sqliteDb } from '@test/sqlite-db'
+import { bindSqliteDb } from '@test/sqlite-db'
 
 import { serveMcp } from '@/server/mcp/endpoint'
 import { createToken } from '@/server/mcp/tokens'
 
-// vi.mock rather than MSW for the database (D1 via Drizzle, not HTTP) and
-// for Workers AI (an env binding, not HTTP). Page and image fetches go
-// through a stubbed global fetch.
-const state = vi.hoisted(() => ({ db: null as unknown }))
-vi.mock('@/db', () => ({ db: () => state.db }))
-const ai = vi.hoisted(() => ({
-  extractFromImages: vi.fn(),
-  extractFromText: vi.fn(),
-}))
-vi.mock('@/server/ai-extract', () => ai)
+// No mocks of our modules. The database is real: every migration on an
+// in-memory SQLite, bound as env.DB. The boundaries are stubbed where they
+// are bindings or network: env.AI (Workers AI), env.IMAGES (R2) and global
+// fetch (pages and images). Token revocation over sequences of calls is in
+// the model test (src/__tests__/model/mcp-tokens.tear.ts).
+const aiRun = vi.fn()
+/** Workers AI answering with this recipe, as JSON text. */
+const aiSays = (recipe: object) =>
+  aiRun.mockResolvedValue({ response: JSON.stringify(recipe) })
 
 const URL_ = 'https://dinnertable.cc/mcp'
-let sqlite: ReturnType<typeof sqliteDb>['sqlite']
+let sqlite: ReturnType<typeof bindSqliteDb>['sqlite']
 let readToken = ''
 let addToken = ''
 const r2 = new Map<string, ArrayBuffer>()
@@ -65,9 +64,7 @@ async function call(name: string, args: object = {}, token = readToken) {
 }
 
 beforeEach(async () => {
-  const made = sqliteDb()
-  sqlite = made.sqlite
-  state.db = made.db
+  sqlite = bindSqliteDb().sqlite
   sqlite.exec(`
     INSERT INTO members (id, email, display_name) VALUES (1, 'b@example.com', 'Blaze'), (2, 'm@example.com', 'Mama');
     INSERT INTO sections (id, name, sort_order) VALUES (1, 'Mains', 0), (2, 'Desserts', 1);
@@ -84,12 +81,12 @@ beforeEach(async () => {
   ;(env as unknown as Record<string, unknown>).IMAGES = {
     put: async (key: string, bytes: ArrayBuffer) => void r2.set(key, bytes),
   }
+  ;(env as unknown as Record<string, unknown>).AI = { run: aiRun }
 })
 
 afterEach(() => {
   vi.unstubAllGlobals()
-  ai.extractFromImages.mockReset()
-  ai.extractFromText.mockReset()
+  aiRun.mockReset()
 })
 
 describe('/mcp requests', () => {
@@ -301,7 +298,7 @@ describe('adding recipes', () => {
       .prepare('SELECT notes FROM recipes WHERE id = ?')
       .get(r.id) as { notes: string }
     expect(notes.notes).toBe('Source: https://food.example/cornbread')
-    expect(ai.extractFromText).not.toHaveBeenCalled()
+    expect(aiRun).not.toHaveBeenCalled()
   })
 
   it('falls back to AI for a page without recipe data', async () => {
@@ -311,7 +308,7 @@ describe('adding recipes', () => {
         async () => new Response(`<p>${'Grandma’s fudge. '.repeat(10)}</p>`),
       ),
     )
-    ai.extractFromText.mockResolvedValue({
+    aiSays({
       title: 'Grandma Fudge',
       servings: null,
       attribution: 'Grandma',
@@ -351,7 +348,7 @@ describe('adding recipes', () => {
   })
 
   it('adds from images with the AI reader and keeps them as photos', async () => {
-    ai.extractFromImages.mockResolvedValue({
+    aiSays({
       title: 'Card Cake',
       servings: null,
       attribution: 'Mama',
@@ -372,10 +369,10 @@ describe('adding recipes', () => {
         addToken,
       )
     ).structuredContent
-    expect(ai.extractFromImages).toHaveBeenCalledWith([
-      expect.objectContaining({ type: 'image/jpeg' }),
-      expect.objectContaining({ type: 'image/jpeg' }),
-    ])
+    // Both images went to the model, in order, as JPEG data URLs.
+    const sent = JSON.stringify(aiRun.mock.calls[0][1])
+    expect(sent.match(/data:image\/jpeg;base64,/g)).toHaveLength(2)
+    expect(sent.indexOf('aGVsbG8=')).toBeLessThan(sent.indexOf('d29ybGQ='))
     expect(r).toMatchObject({
       title: 'Card Cake',
       section: 'Desserts',

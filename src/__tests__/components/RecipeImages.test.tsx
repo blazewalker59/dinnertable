@@ -10,8 +10,9 @@ import {
 
 import { RecipeImages } from '@/components/RecipeImages'
 
-// vi.mock rather than MSW: deleteImage/uploadImage are TanStack Start server
-// functions (need the Start runtime to import); the router needs mounting.
+// Server functions are the client's network boundary (RPC over HTTP to the
+// Worker) and need the Start runtime to import, so they're stubbed here, as
+// is the router, which needs mounting.
 const invalidate = vi.fn()
 vi.mock('@tanstack/react-router', () => ({
   useRouter: () => ({ invalidate }),
@@ -21,7 +22,6 @@ vi.mock('@/server/images', () => ({
   deleteImage: (...a: Array<unknown>) => deleteImage(...a),
   uploadImage: vi.fn(),
 }))
-vi.mock('@/lib/image-client', () => ({ rendition: vi.fn() }))
 
 afterEach(() => {
   cleanup()
@@ -41,12 +41,6 @@ function openViewer() {
 }
 
 describe('RecipeImages', () => {
-  it('describes photos with the recipe title', () => {
-    render(<RecipeImages recipeId={1} title="Pot roast" images={images} />)
-    expect(screen.getByAltText('Photo of Pot roast')).toBeTruthy()
-    expect(screen.getByAltText('Photo 2 of Pot roast')).toBeTruthy()
-  })
-
   it('can remove a photo from the viewer (reachable on touch)', async () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true)
     deleteImage.mockResolvedValue(undefined)

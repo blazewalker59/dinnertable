@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { gen, property } from '@anomaly/tear/pbt'
-import type { Gen } from '@anomaly/tear/pbt'
 import { propTest } from '@anomaly/tear/pbt/vitest'
 import { z } from 'zod'
+import type { Gen } from '@anomaly/tear/pbt'
 import { handleMcp, tool } from '@/server/mcp/protocol'
 import { GENERIC_MESSAGE, UserError } from '@/lib/user-error'
 

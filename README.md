@@ -25,10 +25,22 @@ only (Google sign-in + email allowlist, ADR-0014). The link-preview image is
 ## Development
 
 ```sh
-npm install
-npm run dev        # wrangler local D1/R2 emulation
-npm run deploy     # wrangler deploy
+bun install
+bun run dev        # wrangler local D1/R2 emulation
+bun run ci         # format, lint, types, tests (tear properties), model test, build
+bun run ship       # ci, then remote D1 migrations, deploy dist/, /health smoke
 ```
+
+Toolchain: Bun 1.4.5 (`packageManager`) and Node 24 (`.node-version`; vitest
+runs on Node and the tests use `node:sqlite`). CI is the shared
+`blazewalker59/ci` workflow: `bun run ci` on PRs, deploy on main, and a
+nightly deep tear run (`bun run nightly`).
+
+Tests: tear properties live beside the examples in `src/__tests__/**`
+(`*.test.ts`, run by vitest); the model test of API tokens is
+`src/__tests__/model/mcp-tokens.tear.ts` (`bun run test:model`). A failing
+property prints a `PBT_REPLAY=…` line, and a failing model run a
+`tear test … --replay …` command; either reproduces the failure exactly.
 
 Family recipe content (the source PDF and extracted seed data) is deliberately
 not committed; seeding runs locally against remote D1.

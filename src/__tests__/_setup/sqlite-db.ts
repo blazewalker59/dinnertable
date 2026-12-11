@@ -1,10 +1,10 @@
 // A real database for server tests: every migration in drizzle/ applied to
 // an in-memory SQLite (node:sqlite, which has FTS5, in Node and in Bun),
 // behind a small D1 binding shim, so Drizzle's D1 driver runs exactly as in
-// the Worker (objects from .all(), arrays from .raw()). useSqliteDb() binds
+// the Worker (objects from .all(), arrays from .raw()). bindSqliteDb() binds
 // it as env.DB, so the app's own db() reads it: no mock of our modules.
 import { readFileSync, readdirSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
 import { env } from 'cloudflare:workers'
@@ -12,7 +12,12 @@ import { drizzle } from 'drizzle-orm/d1'
 import type { SQLInputValue } from 'node:sqlite'
 import * as schema from '@/db/schema'
 
-const MIGRATIONS = fileURLToPath(new URL('../../../drizzle', import.meta.url))
+// Relative to this file, so it works from any cwd (tear runs from the
+// test's directory). A string path: jsdom replaces the global URL.
+const MIGRATIONS = join(
+  dirname(fileURLToPath(import.meta.url)),
+  '../../../drizzle',
+)
 
 function d1Shim(sqlite: DatabaseSync) {
   const statement = (query: string, params: Array<SQLInputValue> = []) => ({
@@ -68,7 +73,7 @@ export function sqliteDb() {
 }
 
 /** A fresh database, bound as the Worker's env.DB. */
-export function useSqliteDb() {
+export function bindSqliteDb() {
   const made = sqliteDb()
   ;(env as unknown as Record<string, unknown>).DB = made.d1
   return made
