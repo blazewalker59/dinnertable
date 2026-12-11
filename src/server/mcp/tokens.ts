@@ -63,6 +63,21 @@ export async function createToken(
   return { id, token }
 }
 
+/**
+ * Stop a member's token working, at once. Only the member's own tokens:
+ * another member's id changes nothing.
+ */
+export async function revokeToken(
+  memberId: number,
+  id: string,
+  now = new Date(),
+): Promise<void> {
+  await db()
+    .update(apiTokens)
+    .set({ revokedAt: now })
+    .where(and(eq(apiTokens.id, id), eq(apiTokens.memberId, memberId)))
+}
+
 export interface Caller {
   tokenId: string
   /** What the member called the token. */

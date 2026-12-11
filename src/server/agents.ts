@@ -3,7 +3,7 @@ import { and, desc, eq, isNull } from 'drizzle-orm'
 import { db } from '../db'
 import { apiTokens } from '../db/schema'
 import { currentMember } from './auth'
-import { createToken } from './mcp/tokens'
+import { createToken, revokeToken } from './mcp/tokens'
 
 // A member's API tokens for their AI agent (ADR-0015): list, create (shown
 // once) and revoke.
@@ -57,9 +57,6 @@ export const revokeApiToken = createServerFn({ method: 'POST' })
   .inputValidator((id: string) => String(id).slice(0, 64))
   .handler(async ({ data: id }) => {
     const me = await currentMember()
-    await db()
-      .update(apiTokens)
-      .set({ revokedAt: new Date() })
-      .where(and(eq(apiTokens.id, id), eq(apiTokens.memberId, me.id)))
+    await revokeToken(me.id, id)
     return { ok: true }
   })
