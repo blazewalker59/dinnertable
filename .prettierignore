@@ -1,0 +1,11 @@
+bun.lock
+src/routeTree.gen.ts
+worker-configuration.d.ts
+drizzle/
+public/
+dist/
+.wrangler/
+.tanstack/
+.claude/
+docs/
+*.md
