@@ -8,6 +8,7 @@ import {
   Steps,
 } from '../components/RecipeReading'
 import { RecipeImages } from '../components/RecipeImages'
+import { ShareCardButton } from '../components/ShareCardButton'
 import { joinDetail } from '../lib/recipe-text'
 import { getRecipe } from '../server/recipes'
 
@@ -31,6 +32,17 @@ function RecipePage() {
         </Link>
         <span className="flex items-center gap-1">
           <FavoriteButton recipeId={recipe.id} isFavorite={isFavorite} />
+          <ShareCardButton
+            recipe={{
+              title: recipe.title,
+              servings: recipe.servings,
+              attribution: recipe.attribution,
+              ingredients: recipe.ingredients,
+              instructions: recipe.instructions,
+              notes: recipe.notes,
+            }}
+            photoSrc={images.length ? `/img/${images[0].id}/full` : null}
+          />
           <Link
             to="/recipes/$recipeId/edit"
             params={{ recipeId: String(recipe.id) }}
